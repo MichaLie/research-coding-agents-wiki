@@ -2,6 +2,16 @@
 
 All notable public changes to this resource are documented here.
 
+## 2.5.0 — 2026-12-04
+
+- Re-verified all 78 tools against current first-party sources. A separate agent tried to refute every safety-relevant change, and a cross-tool pass checked consistency. 79 of the 80 records carry the new verification date.
+- Removed Sourcegraph Cody: Sourcegraph announced on 9 November 2026 that it reaches end of life on 31 January 2027.
+- Added 3 tools: LibreChat, MiniMax Code and SAS Viya Copilot. LibreChat and MiniMax Code document special-category routes on institution-controlled infrastructure; SAS Viya Copilot does not.
+- Labels: Warp and Kimi Code CLI read opt-out; the Grok Build terminal tool reads open-core. Cursor is now the Grok Build desktop app.
+- Aider, the Tabby server and Poolside carry a stalled-maintenance warning.
+- Recorded method, verdicts and limits in `evidence/LIVE_AUDIT_2026-12-04.md` and `evidence/reverify-2026-12-04/`.
+- Set the immutable release reference after owner review and publication authorization.
+
 ## 2.4.0 — 2026-11-06
 
 - Re-verified all 71 tools against current first-party sources. A separate agent tried to refute every safety-relevant change, and a cross-tool pass checked consistency. All 78 records carry the new verification date.

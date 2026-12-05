@@ -1,0 +1,78 @@
+{
+ "checked": "2026-12-05",
+ "note": "Re-check of every URL the full link audit could not reach (network errors); restricted pages (bot blocks) were not re-checked and are not counted as verified.",
+ "results": [
+  {
+   "url": "https://jasp-stats.org/2026/06/30/breakthrough-development-jasp-with-fully-integrated-ai/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://jasp-stats.org/2026/06/30/breakthrough-development-jasp-with-fully-integrated-ai/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  },
+  {
+   "url": "https://jasp-stats.org/2026/07/02/introducing-jasp-0-98-fully-integrated-ai-support/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://jasp-stats.org/2026/07/02/introducing-jasp-0-98-fully-integrated-ai-support/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  },
+  {
+   "url": "https://jasp-stats.org/2026/07/09/free-api-key-hunting/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://jasp-stats.org/2026/07/09/free-api-key-hunting/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  },
+  {
+   "url": "https://jasp-stats.org/privacy/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://jasp-stats.org/privacy/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  },
+  {
+   "url": "https://jasp-stats.org/release-notes/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://jasp-stats.org/release-notes/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  },
+  {
+   "url": "https://jasp-stats.org/security/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://jasp-stats.org/security/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  },
+  {
+   "url": "https://www.jasp-services.com/licenses/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://www.jasp-services.com/licenses/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  },
+  {
+   "url": "https://www.jasp-services.com/service-plans/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://www.jasp-services.com/service-plans/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  },
+  {
+   "url": "https://www.jasp-services.com/set-up-a-fully-integrated-ai-in-jasp-and-run-it-for-freeeee/",
+   "audit_outcome": "network_error",
+   "recheck_http_status": 200,
+   "final_url": "https://www.jasp-services.com/set-up-a-fully-integrated-ai-in-jasp-and-run-it-for-freeeee/",
+   "method": "curl -L, 45 s timeout, browser user agent",
+   "checked": "2026-12-05"
+  }
+ ]
+}
