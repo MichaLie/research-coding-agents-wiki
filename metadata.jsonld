@@ -22,7 +22,7 @@
       "dcat:accessURL": {
         "@id": "https://michalie.github.io/research-coding-agents-wiki/"
       },
-      "dcat:byteSize": 842110,
+      "dcat:byteSize": 1083556,
       "dcat:downloadURL": {
         "@id": "https://michalie.github.io/research-coding-agents-wiki/tools.json"
       },
@@ -36,7 +36,7 @@
         "spdx:algorithm": {
           "@id": "http://spdx.org/rdf/terms#checksumAlgorithm_sha256"
         },
-        "spdx:checksumValue": "e4cd48e2d31a72431e96b0f0cff4d3785d0b4698a9e85344d30afaf6f20df2ee"
+        "spdx:checksumValue": "c5aaf2f0f9c0eb6bdfe0fc1d122d1243ec7544d30891584d9b6c4fc968da1741"
       }
     },
     {
@@ -134,7 +134,7 @@
   },
   "dct:modified": {
     "@type": "xsd:date",
-    "@value": "2026-11-06"
+    "@value": "2026-12-04"
   },
   "dct:provenance": "Curated from current first-party vendor documentation, privacy and trust material, pricing pages, and official repositories; generated from the canonical JSON source with a deterministic local build. Privacy classifications remain decision support, not legal advice.",
   "dct:publisher": {
@@ -154,22 +154,22 @@
   },
   "dct:title": "AI Coding and Data Agents for Researchers",
   "prov:wasDerivedFrom": {
-    "@id": "https://github.com/MichaLie/research-coding-agents-wiki/commit/d21b4ebb63fa1233431ac9a09bb3736375e3151b"
+    "@id": "https://github.com/MichaLie/research-coding-agents-wiki/commit/59f3dcce538902e7a3c82f9e629705110c51cbfc"
   },
   "prov:wasGeneratedBy": {
-    "@id": "https://github.com/MichaLie/research-coding-agents-wiki/releases/tag/v2.4.0",
+    "@id": "https://michalie.github.io/research-coding-agents-wiki/#local-preview-build-2.5.0",
     "@type": "prov:Activity",
-    "dct:type": "Versioned release build",
+    "dct:type": "Working build without an immutable release reference",
     "prov:endedAtTime": {
       "@type": "xsd:date",
-      "@value": "2026-11-06"
+      "@value": "2026-12-04"
     },
     "prov:used": [
       {
         "@id": "https://github.com/MichaLie/research-coding-agents-wiki"
       },
       {
-        "@id": "https://github.com/MichaLie/research-coding-agents-wiki/commit/d21b4ebb63fa1233431ac9a09bb3736375e3151b"
+        "@id": "https://github.com/MichaLie/research-coding-agents-wiki/commit/59f3dcce538902e7a3c82f9e629705110c51cbfc"
       }
     ]
   },
@@ -184,7 +184,7 @@
     "schema:email": "mailto:michaela.liegertova@img.cas.cz",
     "schema:name": "Michaela Liegertová"
   },
-  "schema:dateModified": "2026-11-06",
+  "schema:dateModified": "2026-12-04",
   "schema:description": "A curated, privacy-first decision-support catalog of AI coding and data-analysis tools for researchers, including deployment, data-handling, and data-sensitivity suitability information.",
   "schema:identifier": "https://michalie.github.io/research-coding-agents-wiki/",
   "schema:isAccessibleForFree": true,
@@ -192,12 +192,12 @@
     "@id": "https://creativecommons.org/licenses/by/4.0/"
   },
   "schema:name": "AI Coding and Data Agents for Researchers",
-  "schema:numberOfItems": 78,
+  "schema:numberOfItems": 80,
   "schema:sameAs": {
     "@id": "https://github.com/MichaLie/research-coding-agents-wiki"
   },
   "schema:url": {
     "@id": "https://michalie.github.io/research-coding-agents-wiki/"
   },
-  "schema:version": "2.4.0"
+  "schema:version": "2.5.0"
 }
