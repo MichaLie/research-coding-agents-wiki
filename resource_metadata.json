@@ -12,7 +12,7 @@
   "repository": "https://github.com/MichaLie/research-coding-agents-wiki",
   "baseline_commit": "59f3dcce538902e7a3c82f9e629705110c51cbfc",
   "baseline_commit_url": "https://github.com/MichaLie/research-coding-agents-wiki/commit/59f3dcce538902e7a3c82f9e629705110c51cbfc",
-  "release_ref": null,
+  "release_ref": "https://github.com/MichaLie/research-coding-agents-wiki/releases/tag/v2.5.0",
   "legacy_snapshot_commit": "f18471ac45ee8bec5cdb0bb63c32a6cfe8d5722f",
   "legacy_snapshot_date": "2026-06-21",
   "baseline_data_date": "2026-06-21",
