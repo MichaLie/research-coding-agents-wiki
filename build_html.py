@@ -258,7 +258,7 @@ footer{margin-top:26px;padding:17px 18px;border:1px solid #d8e3e9;border-radius:
 <div class="legend"><span><span class="bdep">↔ model</span> capability depends on the model you connect (bring-your-own-model tools): a frontier API gives top capability, a local model keeps data private but lower.</span></div>
 <div style="margin-top:10px"><b>Curated, not exhaustive</b> — this is a useful shortlist, not a complete catalogue. Some niche, enterprise-only, or single-purpose tools (e.g. code-review bots) are intentionally omitted for clarity and to keep the privacy data maintainable.</div>
 <div style="margin-top:8px">Data classes follow ELIXIR <a href="https://rdmkit.elixir-europe.org/data_sensitivity" target="_blank" rel="noopener">RDMkit</a>. A discovery aid — verify each tool's current terms with the vendor and your institution before relying on it.</div>
-<div style="margin-top:8px"><b>Machine-readable:</b> <a href="tools.json">JSON catalog</a> · <a href="metadata.jsonld">JSON-LD metadata</a> · <a href="schema.json">JSON Schema</a> · <a href="https://github.com/MichaLie/research-coding-agents-wiki">source and provenance</a></div>
+<div style="margin-top:8px"><b>Machine-readable:</b> <a href="tools.json">JSON catalog</a> · <a href="metadata.jsonld">JSON-LD metadata</a> · <a href="schema.json">JSON Schema</a> · <a href="llms.txt">AI reading guide</a> · <a href="https://github.com/MichaLie/research-coding-agents-wiki">source and provenance</a></div>
 <div style="margin-top:8px">Catalog content: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. External resources and logos retain their own terms; affiliation and dedication do not imply endorsement.</div>
 </footer>
 </div>

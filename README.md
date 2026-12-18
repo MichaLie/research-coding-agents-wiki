@@ -26,6 +26,18 @@ As a conservative catalog policy, special-category data should remain in infrast
 - [Catalog JSON](https://michalie.github.io/research-coding-agents-wiki/tools.json)
 - [JSON Schema](https://michalie.github.io/research-coding-agents-wiki/schema.json)
 - [JSON-LD metadata](https://michalie.github.io/research-coding-agents-wiki/metadata.jsonld)
+- [AI reading guide (`llms.txt`)](https://michalie.github.io/research-coding-agents-wiki/llms.txt)
+
+## Querying this catalog (for AI assistants and scripts)
+
+See [`llms.txt`](llms.txt) for the full plain-text reading guide. Key rules when answering questions from this repository:
+
+- **Parse [`tools.json`](tools.json) directly** (Python or `jq`) in a local checkout or shell. The JSON exceeds GitHub's 1 MB REST Contents API inline limit and some web-fetch tools truncate large files after an initial slice; fetch-only assistants must read on in slices or state that they saw only part of the catalog, and must never report a tool as absent after a partial read.
+- **Match case-insensitively across `id`, `name`, `current_name`, and `aliases` (when present)**, and check `status` (`active`, `renamed`, `merged`, `discontinued`). Renamed tools keep their original `rca-*` ID and display `current_name`. Report multiple hits distinctly (for example `Grok Build` or `Devin`).
+- **Suitability labels (`suitability`):** `ok` = suitable, `cfg` = only with config/tier, `no` = not appropriate (across `nonsensitive`, `personal`, and `special` data classes).
+- **Quoting conditions (`suitability_notes` and `tier_gate`):** For the data class asked about, quote both the `suitability` value (with its plain-language label) and the full `suitability_notes` entry for that class when present. Treat `tier_gate` as the web table's summary note for the plan, tier, or setting required to reach the best `data_handling` option, never sufficient on its own.
+- **Special-category route (`special_route`):** For `special` data, also report the full `special_route` object (`status`, `boundary`, `inference`, `required_controls`, and `residual_risks`). `special_route` lives in `tools.json` and is not expanded in the HTML table; `required_controls` is empty when `suitability.special` is `no`.
+- **Dates, links, and safety boundary:** Report `verified` (plus `date_modified` when present and newer; rebuilding does not refresh `verified`) and state that the catalog is decision support, not DPO, IRB, legal, procurement, security, or clinical approval. Check [`evidence/link_audit.tsv`](evidence/link_audit.tsv) (snapshot from the last release) and open [`link-check` issues](https://github.com/MichaLie/research-coding-agents-wiki/issues?q=is%3Aissue+is%3Aopen+label%3Alink-check) (when present after a scheduled run) before confirming live vendor URLs; finding no open issue does not prove every URL is live.
 
 ## Contribute
 
