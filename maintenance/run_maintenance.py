@@ -108,30 +108,135 @@ def schema_and_invariants(metadata: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def link_result(report_dir: Path) -> dict[str, Any]:
+ATTENTION_SECTIONS = (
+    ("gone", "Gone (HTTP 404 or 410)"),
+    ("server_error", "Other error answers (for example HTTP 400 or 405)"),
+    ("unanswered", "Did not answer, or the server reported its own failure (HTTP 5xx), also on the second pass"),
+    ("not_public", "No longer public on Hugging Face (deleted or made private)"),
+    ("moved", "Moved on Hugging Face (the record still cites the old address)"),
+    ("doi_unconfirmed", "DOI not found at doi.org"),
+)
+ATTENTION_LINES_PER_SECTION = 60
+
+
+def summarize_link_rows(rows: list[dict[str, str]], *, tolerate_unanswered: bool = False) -> dict[str, Any]:
+    """Turn audit rows into a gate status plus the list of links a person should look at.
+
+    404/410 fails. Any other error answer asks for review. So does an address that
+    never answered or whose server reported its own failure (HTTP 5xx), unless the
+    scheduled job passed --tolerate-unanswered: then those are listed for attention
+    but do not decide the verdict.
+    """
+    counts: dict[str, int] = {}
+    examples: dict[str, list[str]] = {}
+    attention: dict[str, list[dict[str, str]]] = {key: [] for key, _title in ATTENTION_SECTIONS}
+    seen: set[tuple[str, str]] = set()
+    soft = 0          # rows with no answer or an HTTP 5xx
+    hard_errors = 0   # rows with any other error answer
+    for row in rows:
+        outcome = row["outcome"]
+        counts[outcome] = counts.get(outcome, 0) + 1
+        examples.setdefault(outcome, [])
+        if row["url"] not in examples[outcome] and len(examples[outcome]) < 10:
+            examples[outcome].append(row["url"])
+        note = row.get("note") or ""
+        server_failure = outcome == "http_error" and str(row.get("http_status") or "").startswith("5")
+        if outcome == "network_error" or server_failure:
+            soft += 1
+        elif outcome == "http_error":
+            hard_errors += 1
+        if outcome == "missing":
+            section = "gone"
+        elif outcome == "network_error" or server_failure:
+            section = "unanswered"
+        elif outcome == "http_error":
+            section = "server_error"
+        elif note.startswith("not public:"):
+            section = "not_public"
+        elif note.startswith("moved:"):
+            section = "moved"
+        elif "did not confirm the DOI (404)" in note:
+            section = "doi_unconfirmed"
+        else:
+            continue
+        if (section, row["url"]) in seen:
+            continue
+        seen.add((section, row["url"]))
+        attention[section].append({
+            "record_name": row.get("record_name", ""),
+            "field": row.get("field", ""),
+            "url": row["url"],
+            "detail": note or (
+                f"HTTP {row['http_status']}" if row.get("http_status") else (row.get("error") or "").rsplit(": ", 1)[-1]
+            ),
+        })
+    if counts.get("missing"):
+        status = "fail"
+    elif hard_errors:
+        status = "review"
+    elif soft and not tolerate_unanswered:
+        status = "review"
+    else:
+        status = "pass"
+    return {
+        "status": status,
+        "counts": counts,
+        "examples": examples,
+        "attention": attention,
+        "unanswered_tolerated": bool(tolerate_unanswered and soft),
+    }
+
+
+def attention_markdown(profile: str, summary: dict[str, Any]) -> str:
+    """Issue text for the scheduled job; empty when no link needs a person."""
+    attention = summary["attention"]
+    if not any(attention.values()):
+        return ""
+    lines = [
+        f"## Weekly link check, {date.today().isoformat()} ({profile})",
+        "",
+        f"Link gate: **{summary['status']}**. Row counts by outcome: "
+        + ", ".join(f"{key} {value}" for key, value in sorted(summary["counts"].items()))
+        + ".",
+    ]
+    if summary.get("unanswered_tolerated"):
+        lines.append("Addresses that did not answer or had a server failure are listed below; on their own they do not turn the run red.")
+    for key, title in ATTENTION_SECTIONS:
+        entries = attention[key]
+        if not entries:
+            continue
+        lines += ["", f"### {title}: {len(entries)}"]
+        for entry in entries[:ATTENTION_LINES_PER_SECTION]:
+            detail = f" ({entry['detail']})" if entry["detail"] else ""
+            lines.append(f"- {entry['record_name']}, `{entry['field']}`: <{entry['url']}>{detail}")
+        if len(entries) > ATTENTION_LINES_PER_SECTION:
+            lines.append(f"- and {len(entries) - ATTENTION_LINES_PER_SECTION} more in the run's link-audit.tsv")
+    return "\n".join(lines) + "\n"
+
+
+def link_result(report_dir: Path, profile: str, *, tolerate_unanswered: bool = False) -> dict[str, Any]:
     output = report_dir / "link-audit.tsv"
+    attention_path = report_dir / "link-attention.md"
+    attention_path.unlink(missing_ok=True)
     step = command_step(
         "live-link-audit",
         [sys.executable, "scripts/audit_links.py", "--workers", "24", "--timeout", "20", "--output", str(output)],
     )
     if step["returncode"] != 0 or not output.is_file():
         return step
-    counts: dict[str, int] = {}
-    examples: dict[str, list[str]] = {}
     with output.open(encoding="utf-8", newline="") as handle:
-        for row in csv.DictReader(handle, delimiter="\t"):
-            outcome = row["outcome"]
-            counts[outcome] = counts.get(outcome, 0) + 1
-            examples.setdefault(outcome, [])
-            if row["url"] not in examples[outcome] and len(examples[outcome]) < 10:
-                examples[outcome].append(row["url"])
-    if counts.get("missing"):
-        status = "fail"
-    elif counts.get("http_error") or counts.get("network_error"):
-        status = "review"
-    else:
-        status = "pass"
-    step.update(status=status, counts=counts, examples=examples, artifact=str(output.relative_to(ROOT)))
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    summary = summarize_link_rows(rows, tolerate_unanswered=tolerate_unanswered)
+    attention_path.write_text(attention_markdown(profile, summary), encoding="utf-8")
+    step.update(
+        status=summary["status"],
+        counts=summary["counts"],
+        examples=summary["examples"],
+        attention={key: len(value) for key, value in summary["attention"].items()},
+        unanswered_tolerated=summary["unanswered_tolerated"],
+        artifact=str(output.relative_to(ROOT)),
+        attention_artifact=str(attention_path.relative_to(ROOT)),
+    )
     return step
 
 
@@ -153,7 +258,14 @@ def main() -> int:
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--skip-links", action="store_true", help="Skip live links in full/release mode (for isolated simulation only).")
     parser.add_argument("--check-only", action="store_true", help="Validate current distributions without rebuilding them.")
+    parser.add_argument(
+        "--tolerate-unanswered",
+        action="store_true",
+        help="Scheduled link job only: list addresses that never answered or had a server failure (HTTP 5xx) without letting them decide the verdict.",
+    )
     args = parser.parse_args()
+    if args.tolerate_unanswered and args.mode == "release":
+        parser.error("--tolerate-unanswered is for the scheduled link job; the release gate keeps the strict verdict")
 
     metadata = json.loads((ROOT / "resource_metadata.json").read_text(encoding="utf-8"))
     canonical = ROOT / metadata["data_file"]
@@ -180,7 +292,11 @@ def main() -> int:
     steps.append(command_step("git-diff-check", ["git", "diff", "--check"]))
 
     if args.mode in {"full", "release"} and not args.skip_links:
-        steps.append(link_result(report_path.parent))
+        steps.append(link_result(
+            report_path.parent,
+            metadata["profile"],
+            tolerate_unanswered=args.tolerate_unanswered,
+        ))
 
     if any(step["status"] == "fail" for step in steps):
         verdict = "fail"

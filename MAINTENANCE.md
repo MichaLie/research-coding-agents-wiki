@@ -55,7 +55,7 @@ python3 scripts/audit_links.py --workers 24 --timeout 20
 git diff --check
 ```
 
-The public, agent-neutral harness in [`maintenance/`](maintenance/README.md) runs these gates, full JSON Schema 2020-12 format validation, normalized identity/date checks, report generation, and isolated synthetic fault injection. The checked-in GitHub workflow runs quality gates on changes and a live-link audit on a schedule; it has read-only repository permissions and contains no deployment job.
+The public, agent-neutral harness in [`maintenance/`](maintenance/README.md) runs these gates, full JSON Schema 2020-12 format validation, normalized identity/date checks, report generation, and isolated synthetic fault injection. The checked-in GitHub workflow runs quality gates on changes and a live-link audit on a schedule; its permissions are read-only, except that the scheduled link job may open or update one `link-check` issue, and it contains no deployment job.
 
 The public design is generated from `build_html.py`. Source Sans 3 is self-hosted in `assets/fonts/` under the SIL Open Font License and copied into `docs/assets/fonts/` by `build.py`; do not add a runtime font service or edit generated HTML. Preserve the shared crisp layout and this index's blue identity accent while keeping privacy/status colors, data-class controls, focus states, horizontal table scrolling, and mobile geometry accessible. After visual changes, test a wide desktop, 1024 px, 900 px, and 390 px viewport and exercise search, reset, data-class selection, filters, and row expansion.
 
