@@ -51,5 +51,5 @@
     "GDPR",
     "ELIXIR"
   ],
-  "evidence_statement": "Local 2.5.1 preview reviewed 2026-12-04. 80 tools; 79 carry this review date after a full first-party re-verification, an adversarial check of every safety-relevant change and addition, and a cross-tool consistency pass. 52 offer a configurable route for special-category data on infrastructure the institution controls; 28 are not appropriate for it. Evidence holds and unresolved limits are recorded in evidence/LIVE_AUDIT_2026-12-04.md."
+  "evidence_statement": "Release 2.5.1 (evidence reviewed 2026-12-04). 80 tools; 79 carry this review date after a full first-party re-verification, an adversarial check of every safety-relevant change and addition, and a cross-tool consistency pass. 52 offer a configurable route for special-category data on infrastructure the institution controls; 28 are not appropriate for it. Evidence holds and unresolved limits are recorded in evidence/LIVE_AUDIT_2026-12-04.md."
 }
