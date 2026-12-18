@@ -290,6 +290,8 @@ def main(release: bool = False) -> int:
             )
     if release and ("preview" in metadata["resource_version"].casefold() or "-rc" in metadata["resource_version"].casefold()):
         errors.append("resource_version is still a preview/release candidate")
+    if release and "preview" in str(metadata.get("evidence_statement") or "").casefold():
+        errors.append("resource_metadata.json: evidence_statement still contains preview wording")
     print(f"VALIDATION profile={profile} records={len(records)}")
     for warning in warnings:
         print(f"WARN: {warning}")

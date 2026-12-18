@@ -5,6 +5,7 @@ All notable public changes to this resource are documented here.
 ## Unreleased
 
 - Added plain-text AI reading guide (`llms.txt`, synced to `docs/llms.txt` by `build.py` and linked from `README.md`, `docs/index.html`, and `docs/sitemap.xml`), a querying section in `README.md`, and read-only query signposts in `AGENTS.md`, `CLAUDE.md`, and `MAINTENANCE.md`. No catalog records, ratings, or verification dates changed.
+- Cleaned stale preview wording in `resource_metadata.json` (`evidence_statement`) and the rendered page banner (`Release 2.5.1 (evidence reviewed 2026-12-04).`), and guarded `evidence_statement` against preview wording in `validate_catalog.py --release`. No catalog records, ratings, verification dates, or `metadata.jsonld` changed.
 
 ## 2.5.1 — 2026-12-18
 
