@@ -1,5 +1,7 @@
 # Claude adapter — AI Coding and Data Agents for Researchers
 
+> **Querying this catalog (read-only)?** Read [`llms.txt`](llms.txt) or the "Querying this catalog" section in [`README.md`](README.md). The protocol below applies when editing or maintaining the repository.
+
 Read [MAINTENANCE.md](MAINTENANCE.md) completely before acting. It is the canonical safety-critical protocol for scope, first-party evidence, privacy/tier/deployment classification, deterministic builds, FAIR metadata, release validation, and publication authority.
 
 For a full live review, also use `.claude/skills/update-coding-agents-wiki/SKILL.md`; that skill is subordinate to `MAINTENANCE.md`.

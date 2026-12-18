@@ -266,6 +266,12 @@ def fair_head(metadata: dict, jsonld: dict) -> str:
             f'href="{html.escape(urljoin(base, metadata["schema_file"]), quote=True)}">'
         ),
     ]
+    if Path("llms.txt").is_file():
+        parts.append(
+            '<link rel="alternate" type="text/plain" '
+            f'href="{html.escape(urljoin(base, "llms.txt"), quote=True)}" '
+            'title="AI reading guide">'
+        )
     if metadata.get("license"):
         parts.append(
             f'<link rel="license" href="{html.escape(metadata["license"], quote=True)}">'
@@ -298,6 +304,10 @@ def publish_fair_artifacts(
     docs.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(data_path, docs / metadata["data_file"])
     shutil.copyfile(Path(metadata["schema_file"]), docs / metadata["schema_file"])
+    llms_path = Path("llms.txt")
+    has_llms = llms_path.is_file()
+    if has_llms:
+        shutil.copyfile(llms_path, docs / "llms.txt")
     (docs / "metadata.jsonld").write_text(serialized, encoding="utf-8")
 
     identifier = metadata["identifier"]
@@ -306,13 +316,23 @@ def publish_fair_artifacts(
         "User-agent: *\nAllow: /\nSitemap: " + urljoin(base, "sitemap.xml") + "\n",
         encoding="utf-8",
     )
-    sitemap = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap_urls = [
         "  <url>\n"
         f"    <loc>{html.escape(identifier)}</loc>\n"
         f"    <lastmod>{metadata['modified']}</lastmod>\n"
         "  </url>\n"
-        "</urlset>\n"
+    ]
+    if has_llms:
+        sitemap_urls.append(
+            "  <url>\n"
+            f"    <loc>{html.escape(urljoin(base, 'llms.txt'))}</loc>\n"
+            f"    <lastmod>{metadata['modified']}</lastmod>\n"
+            "  </url>\n"
+        )
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(sitemap_urls)
+        + "</urlset>\n"
     )
     (docs / "sitemap.xml").write_text(sitemap, encoding="utf-8")

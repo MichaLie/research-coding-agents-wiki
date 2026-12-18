@@ -222,6 +222,7 @@ def main(release: bool = False) -> int:
         (data_path, docs / metadata["data_file"]),
         (schema_path, docs / metadata["schema_file"]),
         (Path("metadata.jsonld"), docs / "metadata.jsonld"),
+        (Path("llms.txt"), docs / "llms.txt"),
         (Path("assets/fonts/SourceSans3-Variable.ttf"), docs / "assets/fonts/SourceSans3-Variable.ttf"),
         (Path("assets/fonts/OFL.txt"), docs / "assets/fonts/OFL.txt"),
     ]

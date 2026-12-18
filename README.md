@@ -26,6 +26,18 @@ As a conservative catalog policy, special-category data should remain in infrast
 - [Catalog JSON](https://michalie.github.io/research-coding-agents-wiki/tools.json)
 - [JSON Schema](https://michalie.github.io/research-coding-agents-wiki/schema.json)
 - [JSON-LD metadata](https://michalie.github.io/research-coding-agents-wiki/metadata.jsonld)
+- [AI reading guide (`llms.txt`)](https://michalie.github.io/research-coding-agents-wiki/llms.txt)
+
+## Querying this catalog (for AI assistants and scripts)
+
+See [`llms.txt`](llms.txt) for the full plain-text reading guide. Key rules when answering questions from this repository:
+
+- **Parse [`tools.json`](tools.json) directly** (Python or `jq`). The file exceeds 1 MB, so GitHub's REST Contents API omits inline bodies and web-fetch tools often truncate mid-file.
+- **Match across `id`, `name`, `current_name`, and `aliases`**, and check `status` (`active`, `renamed`, `merged`, `discontinued`). Renamed tools keep their original `rca-*` ID and display `current_name`.
+- **Suitability labels (`suitability`):** `ok` = suitable, `cfg` = only with config/tier, `no` = not appropriate (across `nonsensitive`, `personal`, and `special` data classes).
+- **Quoting conditions (`suitability_notes` and `tier_gate`):** For the data class asked about, quote both the `suitability` value (with its plain-language label) and the full `suitability_notes` text for that class when present (`personal` and `special` are populated on all current records; `nonsensitive` where needed). Treat `tier_gate` as the web table's summary note for the plan, tier, or setting needed for the best `data_handling` option, never sufficient on its own.
+- **Special-category route (`special_route`):** For `special` data, also report the full `special_route` object (`status`, `boundary`, `inference`, `required_controls`, and `residual_risks`). `special_route` lives in `tools.json` and is not expanded in the HTML table; `required_controls` is empty when `suitability.special` is `no`.
+- **Dates and caveats:** Always report `verified` (and `date_modified` if newer; rebuilding does not refresh `verified`) and state the safety boundary above (dated decision support, not institutional or legal approval). Check [`evidence/link_audit.tsv`](evidence/link_audit.tsv) or open [`link-check` issues](https://github.com/MichaLie/research-coding-agents-wiki/issues?q=is%3Aissue+is%3Aopen+label%3Alink-check) when confirming live vendor URLs.
 
 ## Contribute
 

@@ -61,6 +61,7 @@ OUTPUTS = {
         "docs/tools.json",
         "docs/schema.json",
         "docs/metadata.jsonld",
+        "docs/llms.txt",
         "docs/robots.txt",
         "docs/sitemap.xml",
     ],
