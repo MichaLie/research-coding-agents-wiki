@@ -1,41 +1,45 @@
 # AI Coding and Data Agents for Researchers
 
-> Privacy-first decision-support catalog of AI coding and data-analysis tools for scientific work, organised by research data sensitivity (ELIXIR RDMkit: non-sensitive, personal or pseudonymised, and special-category data). Curated by Michaela Liegertová (IMG CAS affiliation; dedicated to ELIXIR-CZ). Content is CC BY 4.0.
+> A privacy-first guide to AI coding and data-analysis tools for scientific work, organised around non-sensitive, personal or pseudonymised, and special-category research data (see ELIXIR RDMkit guidance on data sensitivity: https://rdmkit.elixir-europe.org/data_sensitivity).
+>
+> Curated and published by Michaela Liegertová, affiliated with the Institute of Molecular Genetics of the Czech Academy of Sciences. Dedicated to the ELIXIR-CZ community. IMG affiliation and the ELIXIR-CZ dedication provide context; they do not imply institutional publication authority or endorsement. Catalog data, metadata, and original documentation are licensed under CC BY 4.0; maintenance and build software are licensed under the MIT License; vendor materials, software, services, logos, and trademarks keep their own terms.
 
 ## Canonical Files
 
 - Interactive index (JavaScript table; no records visible without JS): https://michalie.github.io/research-coding-agents-wiki/
-- Canonical catalog JSON (all tool records; ~1.1 MB): https://michalie.github.io/research-coding-agents-wiki/tools.json
+- Canonical catalog JSON (all tool records): https://michalie.github.io/research-coding-agents-wiki/tools.json
 - Raw GitHub JSON: https://raw.githubusercontent.com/MichaLie/research-coding-agents-wiki/main/tools.json
 - JSON Schema (Draft 2020-12): https://michalie.github.io/research-coding-agents-wiki/schema.json
 - FAIR metadata (DCAT / Schema.org JSON-LD): https://michalie.github.io/research-coding-agents-wiki/metadata.jsonld
 - Repository and evidence trail: https://github.com/MichaLie/research-coding-agents-wiki
-- Most recent link audit table: https://raw.githubusercontent.com/MichaLie/research-coding-agents-wiki/main/evidence/link_audit.tsv
-- Open weekly link-check issues: https://github.com/MichaLie/research-coding-agents-wiki/issues?q=is%3Aissue+is%3Aopen+label%3Alink-check
+- Release-snapshot link audit table (from the last release; the scheduled weekly link job uploads its report as a GitHub Actions run artifact and does not update this committed file): https://raw.githubusercontent.com/MichaLie/research-coding-agents-wiki/main/evidence/link_audit.tsv
+- Weekly link-check issues query (at most one open issue per repo when the scheduled check finds a link needing attention; none is opened otherwise): https://github.com/MichaLie/research-coding-agents-wiki/issues?q=is%3Aissue+is%3Aopen+label%3Alink-check
 
 ## Reading the Data
 
-- `tools.json` is a JSON array and exceeds 1 MB. GitHub's REST Contents API omits inline bodies above 1 MB, and web-fetch tools often truncate around 40 KB. When working in a local checkout or shell, parse `tools.json` directly with Python or `jq` instead of inspecting raw slices.
-- Match tools case-insensitively across `id` (`rca-*`), `name`, `current_name`, and `aliases`. Check `status` (`active`, `renamed`, `merged`, `discontinued`): renamed tools keep their original stable `id`, display `current_name` on the web page, and list former names in `aliases`.
-- Do not infer suitability from the `data_handling` pill alone. On the web page, `data_handling` shows the **best** data option, while `tier_gate` beneath it states the plan, tier, or setting needed to get it (the default or free plan is usually less private).
-- **Dates (`verified` vs `date_modified`):** `verified` is the date a tool's claims and first-party sources were fully checked (rebuilding the site does not update `verified`). `date_modified` records the latest material edit (such as a moved-link fix) and may be newer than `verified`.
-- **Live link checks:** Check `evidence/link_audit.tsv` and open `link-check` issues when confirming live URLs: a moved or broken vendor page found by the weekly check may not yet be updated inside `tools.json`. In `link_audit.tsv`, `outcome` is one of `reachable`, `restricted` (HTTP 403/429 bot or rate-limit challenge), `missing` (HTTP 404/410), `network_error`, or `http_error`.
-- External URLs sit under `links` (`docs`, `pricing` — may be `""`, and `privacy`) and `sources` (first-party evidence URLs). There is no `homepage` key.
+- **Large JSON handling:** `tools.json` is a large JSON array (above GitHub's 1 MB REST Contents API inline limit, so API connectors may omit its body, and some web-fetch tools truncate large files after an initial slice).
+  - *In a local checkout or shell:* parse `tools.json` directly with Python or `jq` instead of inspecting raw slices.
+  - *In a fetch-only assistant:* a single fetch may return only the beginning of `tools.json`. Read on in slices if your tool supports offsets, or state explicitly that you saw only part of the catalog. **Never report a tool as absent after a partial read.**
+- **Matching tools:** Search case-insensitively across `id` (`rca-*`), `name`, `current_name`, and `aliases` (optional, when present). Check `status` (`active`, `renamed`, `merged`, `discontinued`): renamed tools keep their original stable `id`, display `current_name` on the web page, and list former names in `aliases`. When a query matches multiple records (for example `Grok Build` or `Devin`), report each matching tool distinctly.
+- **Do not rely on `data_handling` alone:** The web page legend describes the `data_handling` pill as the best data option and `tier_gate` beneath it as the plan, tier, or setting you must use to get it (the default or free plan is usually less private). Always inspect `suitability`, `suitability_notes`, and `special_route` instead of inferring suitability from `data_handling` alone.
+- **Dates (`verified` vs `date_modified`):** `verified` is the date the exact claims and sources were checked. Rebuilding does not refresh it. `date_modified` (optional, when present) records the latest material edit (such as a moved-link update) and may be newer than `verified`.
+- **Link audit snapshots and weekly checks:** `evidence/link_audit.tsv` records link checks from the last release; open `link-check` issues (when present after a scheduled run) flag broken links found since then. Finding no open `link-check` issue does not prove every vendor URL is currently live. In `link_audit.tsv`, `outcome` is `reachable`, `missing` (HTTP 404/410), `network_error`, `http_error`, or `restricted` — authentication, bot protection, rate limits, and unfollowed or excessive redirects are recorded as `restricted`, not falsely called broken, and `restricted` gives no verdict on whether the page is alive.
+- **URL fields:** External URLs sit under `links` (`docs`, `pricing` — may be `""`, and `privacy`) and `sources` (first-party evidence URLs). There is no `homepage` key.
 
 ## Citation and Safety Rules (Mandatory)
 
-1. For the data class asked about (`nonsensitive`, `personal`, or `special`), quote both the `suitability` value (with its page label: `ok` = suitable, `cfg` = only with config/tier, `no` = not appropriate) and the full `suitability_notes` entry for that class when present (all current records include `personal` and `special` notes; `nonsensitive` is populated where needed).
-2. For `special` (special-category) data, also report the full `special_route` object: `status`, `boundary`, `inference`, `required_controls` (empty when `suitability.special` is `no`), and `residual_risks` (populated on all current records). Note that `special_route` lives in `tools.json` and is not displayed in the HTML table.
+1. For the data class asked about (`nonsensitive`, `personal`, or `special`), quote both the `suitability` value (with its page label: `ok` = suitable, `cfg` = only with config/tier, `no` = not appropriate) and the full `suitability_notes` entry for that class when present.
+2. For `special` (special-category) data, also report the full `special_route` object: `status`, `boundary`, `inference`, `required_controls` (empty when `suitability.special` is `no`), and `residual_risks`. Note that `special_route` lives in `tools.json` and is not displayed in the HTML table.
 3. Treat `tier_gate` as the web page's table summary note for the plan, tier, or setting required to reach the best data-handling option; never cite `tier_gate` by itself as a complete condition.
-4. Always report the tool's `verified` date (and `date_modified` if newer).
-5. Always state the safety boundary: every entry is a dated evidence summary, not legal, DPO, IRB, security, or procurement approval. Researchers must confirm current vendor terms and institutional approval before processing sensitive data.
+4. Always report the tool's `verified` date (and `date_modified` when present and newer).
+5. Always state the safety boundary: the catalog is decision support, not DPO, IRB, legal, procurement, security, or clinical approval. Every entry is a dated evidence summary, not a permanent guarantee; verify current vendor terms and institutional approval before processing sensitive data.
 
 ## Controlled Vocabularies and Page Labels
 
 - **Data classes (`suitability` keys):** `nonsensitive` (Non-sensitive), `personal` (Personal (pseudonymised)), `special` (Special-category).
 - **`suitability` values:** `ok` (suitable), `cfg` (only with config/tier), `no` (not appropriate).
 - **`special_route.status`:** `not-appropriate` (matches `suitability.special: "no"`), `config-required` (matches `"cfg"`), `ready` (matches `"ok"`).
-- **`special_route.boundary`:** `none` or `customer-controlled`. Under this catalog's conservative policy, special-category data requires infrastructure the researcher or institution controls; pure cloud remains `no`, even with ZDR or a BAA.
+- **`special_route.boundary`:** `none` or `customer-controlled`. As a conservative catalog policy, special-category data should remain in infrastructure under the research institution's control unless the institution has explicitly approved another arrangement; pure cloud remains `no`, even with ZDR or a BAA.
 - **`special_route.inference`:** `none`, `local-only`, or `customer-controlled-endpoint`.
 - **`data_handling`:** `local` (Local / self-host), `zdr` (Zero-retention), `no-train` (No-train), `opt-out` (Opt-out), `trains` (Trains by default), `unknown` (Unclear).
 - **`type`:** `ide` (IDE / editor), `cli` (Terminal / CLI), `cloud` (Cloud / autonomous), `data` (Data analysis / notebook).

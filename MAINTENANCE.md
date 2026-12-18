@@ -1,6 +1,6 @@
 # Maintenance protocol
 
-This is the canonical, agent-neutral operating guide for the AI Coding and Data Agents for Researchers index. `CLAUDE.md`, `AGENTS.md`, and `.claude/skills/` are adapters to this file; if they disagree, this file wins.
+This is the canonical, agent-neutral operating guide for the AI Coding and Data Agents for Researchers index. `CLAUDE.md`, `AGENTS.md`, and `.claude/skills/` are adapters to this file; if they disagree, this file wins. For read-only querying of this catalog (without editing the repository), see [`llms.txt`](llms.txt) or the querying section in [`README.md`](README.md).
 
 ## Purpose and safety boundary
 
@@ -23,6 +23,7 @@ Data-policy claims are safety-critical. The catalog is not DPO, IRB, legal, proc
 - `tools.json`: canonical records; the only catalog data edited by hand or a reviewed migration.
 - `schema.json`: JSON Schema 2020-12 contract.
 - `resource_metadata.json`: resource identity, dates, version, provenance, creator/publisher/licence decisions.
+- `llms.txt`: plain-text reading guide for AI assistants and scripts (synced to `docs/llms.txt` by `build.py`).
 - `build.py`: deterministic build and synchronization entry point.
 - `validate_catalog.py`: preview/release validation.
 - `evidence/`: dated live-review and URL evidence.

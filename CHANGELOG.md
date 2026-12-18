@@ -2,6 +2,10 @@
 
 All notable public changes to this resource are documented here.
 
+## Unreleased
+
+- Added plain-text AI reading guide (`llms.txt`, synced to `docs/llms.txt` by `build.py` and linked from `README.md`, `docs/index.html`, and `docs/sitemap.xml`), a querying section in `README.md`, and read-only query signposts in `AGENTS.md`, `CLAUDE.md`, and `MAINTENANCE.md`. No catalog records, ratings, or verification dates changed.
+
 ## 2.5.1 — 2026-12-18
 
 - Replaced 15 source links that vendors had moved: Coder Agents (2), Crush (4), JetBrains Junie (1), Kimi Code CLI (3), MiniMax Code (2) and Open WebUI (3). The weekly link check reported them as 404. Each new address was opened on 18 December 2026 and carries the statement the old one was cited for. No label, rating or note changed, and verification dates are unchanged.
