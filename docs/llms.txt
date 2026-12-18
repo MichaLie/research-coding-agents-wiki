@@ -13,7 +13,7 @@
 - FAIR metadata (DCAT / Schema.org JSON-LD): https://michalie.github.io/research-coding-agents-wiki/metadata.jsonld
 - Repository and evidence trail: https://github.com/MichaLie/research-coding-agents-wiki
 - Release-snapshot link audit table (from the last release; the scheduled weekly link job uploads its report as a GitHub Actions run artifact and does not update this committed file): https://raw.githubusercontent.com/MichaLie/research-coding-agents-wiki/main/evidence/link_audit.tsv
-- Weekly link-check issues query (at most one open issue per repo when the scheduled check finds a link needing attention; none is opened otherwise): https://github.com/MichaLie/research-coding-agents-wiki/issues?q=is%3Aissue+is%3Aopen+label%3Alink-check
+- Weekly link-check issues query (at most one open issue per repo, opened or updated when the scheduled check finds a link needing attention or fails to finish; none is opened when the check finishes with no links needing attention): https://github.com/MichaLie/research-coding-agents-wiki/issues?q=is%3Aissue+is%3Aopen+label%3Alink-check
 
 ## Reading the Data
 
