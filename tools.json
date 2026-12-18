@@ -1039,7 +1039,7 @@
       "https://github.com/JetBrains/junie/blob/main/local/update-info-models-main.jsonl",
       "https://github.com/JetBrains/junie/blob/main/local/update-info-engine-main.jsonl",
       "https://github.com/JetBrains/junie/blob/main/local/models/Qwen3.6-27B-MLX-4bit.json",
-      "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai-platform/upcoming_3.1/",
+      "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai-platform/",
       "https://www.jetbrains.com/legal/docs/terms/DPA_Customer.pdf",
       "https://www.jetbrains.com/help/air/air-in-ides-overview.html",
       "https://www.jetbrains.com/help/air/changelog-2026-11-08.html",
@@ -1054,7 +1054,7 @@
     "verified": "2026-12-04",
     "established": false,
     "tier_gate": "Release-channel Junie CLI with a fully local runtime for special-category data (the retiring IDE plugin has no local-model support; nightly/EAP builds bar personal data as input); for organizational cloud use, an organizational license (detailed data collection disallowed unless an admin or contract enables it) or AI Enterprise; non-commercial licenses must opt out of detailed data collection.",
-    "date_modified": "2026-12-04",
+    "date_modified": "2026-12-18",
     "software_license": null,
     "license_status": "proprietary",
     "special_route": {
@@ -2572,16 +2572,16 @@
       "https://github.com/charmbracelet/crush",
       "https://github.com/charmbracelet/crush/blob/main/README.md",
       "https://github.com/charmbracelet/crush/blob/main/LICENSE.md",
-      "https://github.com/charmbracelet/crush/blob/main/docs/config/README.md",
+      "https://github.com/charmbracelet/crush/blob/main/docs/configuration/05-options.md",
       "https://crush.charm.land/",
       "https://crush.charm.land/providers/local/",
       "https://crush.charm.land/advanced/metrics/",
       "https://crush.charm.land/advanced/provider-updates/",
-      "https://crush.charm.land/configuration/index/",
+      "https://crush.charm.land/configuration/",
       "https://crush.charm.land/configuration/permissions/",
       "https://crush.charm.land/configuration/options/",
-      "https://crush.charm.land/plugins/index/",
-      "https://crush.charm.land/server/index/",
+      "https://crush.charm.land/plugins/",
+      "https://crush.charm.land/server/configuration/",
       "https://github.com/charmbracelet/crush/releases",
       "https://github.com/charmbracelet/crush/releases/tag/v0.94.1",
       "https://github.com/charmbracelet/crush/releases/tag/v0.98.0",
@@ -2624,7 +2624,7 @@
     "verified": "2026-12-04",
     "established": false,
     "tier_gate": "fully local models with cloud sign-ins, metrics, auto-update and built-in web tools off, no yolo or sysadmin mode (including via default-mode), no unreviewed plugins or project configs, and `crush run` only under those controls for special-category data; for personal data, Hyper only on a ZDR credit source (Business, prepaid Pay As You Go credits without a Shred subscription, or Enterprise) under its DPA, never a Shred plan, or an approved provider contract",
-    "date_modified": "2026-12-04",
+    "date_modified": "2026-12-18",
     "software_license": "FSL-1.1-MIT",
     "license_status": "source-available",
     "special_route": {
@@ -6783,7 +6783,7 @@
   {
     "id": "rca-coder-agents",
     "date_added": "2026-10-10",
-    "date_modified": "2026-12-04",
+    "date_modified": "2026-12-18",
     "name": "Coder Agents",
     "current_name": "Coder Agents",
     "vendor": "Coder Technologies Inc.",
@@ -6849,8 +6849,8 @@
       "https://raw.githubusercontent.com/coder/coder/main/docs/coder-agents/chat-sharing.md",
       "https://coder.com/docs/coder-agents",
       "https://coder.com/docs/coder-agents/licensing-usage",
-      "https://raw.githubusercontent.com/coder/coder/main/docs/ai-governance/ai-gateway/setup.md",
-      "https://raw.githubusercontent.com/coder/coder/main/docs/ai-governance/ai-gateway/auth.md",
+      "https://raw.githubusercontent.com/coder/coder/main/docs/ai-governance/connect/setup.md",
+      "https://raw.githubusercontent.com/coder/coder/main/docs/ai-governance/connect/auth.md",
       "https://raw.githubusercontent.com/coder/coder/main/docs/reference/cli/server/index.md",
       "https://raw.githubusercontent.com/coder/coder/main/cli/server.go",
       "https://raw.githubusercontent.com/coder/coder/main/docs/coder-agents/platform-controls/spend-management.md",
@@ -6956,9 +6956,9 @@
       "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/docs/en/guides/remote-environment.md",
       "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/docs/en/guides/web.md",
       "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/docs/en/reference/slash-commands.md",
-      "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/packages/oauth/src/region.ts",
-      "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/packages/oauth/src/region-resolver.ts",
-      "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/packages/oauth/src/region-local.ts",
+      "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/packages/account/src/region.ts",
+      "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/packages/account/src/region-resolver.ts",
+      "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/packages/account/src/region-local.ts",
       "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/apps/kimi-code/src/cli/telemetry.ts",
       "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/packages/telemetry/src/bootstrap.ts",
       "https://raw.githubusercontent.com/MoonshotAI/kimi-code/main/packages/telemetry/src/systemMetrics.ts",
@@ -7011,7 +7011,7 @@
         "Organization-managed policy cannot pin tui.toml settings such as auto-install, documents no control for /login, Remote Control or /feedback, and no Kimi-hosted admin console is documented; enforcement depends on the institution deploying and protecting the managed directory with its own device management. A cloud-side client_upgrade_policy can set minimum versions for forced upgrades."
       ]
     },
-    "date_modified": "2026-12-04"
+    "date_modified": "2026-12-18"
   },
   {
     "id": "rca-deep-agents-code",
@@ -7556,8 +7556,8 @@
       "https://docs.openwebui.com/reference/env-configuration",
       "https://docs.openwebui.com/features/open-terminal",
       "https://docs.openwebui.com/features/open-terminal/advanced/security",
-      "https://docs.openwebui.com/features/chat-conversations/chat-features/code-execution",
-      "https://docs.openwebui.com/features/extensibility/plugin/tools",
+      "https://docs.openwebui.com/features/chat/code-execution",
+      "https://docs.openwebui.com/features/tools/",
       "https://docs.openwebui.com/enterprise",
       "https://docs.openwebui.com/license",
       "https://docs.openwebui.com/llms.txt",
@@ -7571,7 +7571,7 @@
       "https://github.com/open-webui/open-webui/security/advisories",
       "https://docs.openwebui.com/security/accepted-risks",
       "https://docs.openwebui.com/ecosystem/tether",
-      "https://docs.openwebui.com/reference/tether-client-protocol",
+      "https://docs.openwebui.com/reference/api/users",
       "https://docs.openwebui.com/ecosystem/open-terminal",
       "https://docs.openwebui.com/features/open-terminal/terminals",
       "https://docs.openwebui.com/getting-started/advanced-topics/hardening",
@@ -7592,7 +7592,7 @@
     "current_name": "Open WebUI",
     "confidence": "medium",
     "verified": "2026-12-04",
-    "date_modified": "2026-12-04",
+    "date_modified": "2026-12-18",
     "established": true,
     "tier_gate": "any self-hosted deployment (free standard licence) with institution-run model endpoints for regulated data; the Terminals multi-user orchestrator and Tether need an Enterprise License for organizational production use",
     "special_route": {
@@ -8295,8 +8295,8 @@
       "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/LICENSE-STATUS.md",
       "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/LICENSE",
       "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/package.json",
-      "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/local-runtime-v2/src/service/turn-system/agent-host/execution/turn-execution-policy.ts",
-      "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/local-runtime-v2/src/service/turn-system/agent-host/runner/local-agent-turn-runner.ts",
+      "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/harness/src/agent-host/execution/turn-execution-policy.ts",
+      "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/harness/src/agent-host/runner/local-agent-turn-runner.ts",
       "https://registry.npmjs.org/@minimax-ai/code",
       "https://code.minimax.io/doc/en/privacy-policy.html",
       "https://www.minimax.io/privacy-policy-v2.html",
@@ -8329,6 +8329,7 @@
         "A source build is not built entirely from repository source: the build pulls the prebuilt mcode-tools 0.0.4 bundle from the public npm package @minimax-ai/code@0.3.11 (hash-pinned, declared MIT).",
         "Prompt suggestions are on by default and a remote policy can change that default; disable them under /settings if the policy fetch or extra model calls are unwanted."
       ]
-    }
+    },
+    "date_modified": "2026-12-18"
   }
 ]
