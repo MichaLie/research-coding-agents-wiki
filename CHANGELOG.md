@@ -2,6 +2,11 @@
 
 All notable public changes to this resource are documented here.
 
+## 2.5.1 — 2026-12-18
+
+- Replaced 15 source links that vendors had moved: Coder Agents (2), Crush (4), JetBrains Junie (1), Kimi Code CLI (3), MiniMax Code (2) and Open WebUI (3). The weekly link check reported them as 404. Each new address was opened on 18 December 2026 and carries the statement the old one was cited for. No label, rating or note changed, and verification dates are unchanged.
+- Two reported links still return 404 and stay cited for now, because no current vendor page carries the statement they were cited for: the models page of the retired Junie IDE plugin (JetBrains Junie) and the K-AI setup page (KNIME K-AI). Both records need a wording decision at the next review.
+
 ## 2.5.0 — 2026-12-04
 
 - Re-verified all 78 tools against current first-party sources. A separate agent tried to refute every safety-relevant change, and a cross-tool pass checked consistency. 79 of the 80 records carry the new verification date.
