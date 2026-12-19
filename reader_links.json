@@ -1,0 +1,26 @@
+{
+  "routes": [
+    [
+      "Check where data may leave your system",
+      "https://michalie.github.io/agent-risk-atlas/#I1"
+    ],
+    [
+      "Review agent permissions",
+      "https://michalie.github.io/agent-risk-atlas/#I3"
+    ]
+  ],
+  "warnings": {
+    "rca-jetbrains-junie": {
+      "text": "The old Junie plug-in guide returned 404 on 19 December 2026. The current guide explains IDE model selection. CLI options can differ.",
+      "label": "Junie in the IDE",
+      "source": "https://www.jetbrains.com/help/ai-assistant/junie-agent.html",
+      "historical": "https://junie.jetbrains.com/docs/junie-plugin-models.html"
+    },
+    "rca-knime-k-ai": {
+      "text": "The old K-AI setup guide returned 404 on 19 December 2026. Confirm the assistant’s provider separately from the workflow gateway.",
+      "label": "K-AI provider settings",
+      "source": "https://docs.knime.com/admin/instance-setup/bring-your-own-kai-model",
+      "historical": "https://docs.knime.com/work/genai-gateway/k-ai-setup"
+    }
+  }
+}

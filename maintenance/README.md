@@ -21,3 +21,28 @@ python3 -m unittest discover -s maintenance -p "test_*.py"
 - `simulate_maintenance.py` copies the repository into isolated temporary directories and proves that a valid synthetic addition passes while invalid vocabulary, alias collisions, impossible dates, stale public distributions, and unresolved release governance are caught. It never adds the synthetic record to the real catalogue.
 
 Reports are written to `.maintenance-output/` and are ignored by Git. CI uploads them as workflow artifacts. A passing automated report is necessary but not sufficient for publication: primary-source appraisal, rendered review, and explicit human approval remain mandatory.
+
+## Checking the interactive reader
+
+The normal build combines `index_reader.html`, `index_reader.css`, `index_reader.js` and the catalogue into `docs/index.html`. Edit the source files and rebuild. The browser does not need a server or a remote script to filter the catalogue.
+
+- `reader_links.json` holds companion links and dated source warnings. Both the historical and contextual addresses must already belong to the same catalogue record. Review the warning when changing either citation. A contextual link can cover a different version or a narrower claim.
+- `education_plans.json` is a selected set of tool IDs and SHA-256 digests of the exact UTF-8 `academic` text. Review the relevant plan before adding an ID or refreshing a digest. A changed description is excluded from that filter until reviewed. A removed record also needs removal from this file.
+- The general handling label, the ability to run a client locally and the location of special-category inference are independent. Base the controlled route filters on the explicit `special_route` fields and the matching suitability entry. Treat every required control as material.
+
+Run these commands at the repository root.
+
+```sh
+python3 build.py
+python3 -m unittest discover -s maintenance -p 'test_*.py'
+```
+
+The Python checks need no browser. With Node.js, Playwright and its matching browsers installed locally, run the following additional tests. Set `PLAYWRIGHT_ROOT` to an existing Playwright module directory if it is installed outside this repository.
+
+```sh
+node maintenance/check_reader.cjs chromium
+node maintenance/check_reader.cjs webkit
+node maintenance/check_reader.cjs firefox
+```
+
+The tests use local files by default. To exercise a locally served copy, set `READER_URL` to its loopback URL including the page path. The browser checks block external traffic and test record identities, every data class, the contents of the expanded rows, filters alone and in pairs, clinical shortcuts, keyboard access, direct links and screen sizes. Confirm the results table and the long source lists visually as well. Run the separate link audit to check external source availability.
