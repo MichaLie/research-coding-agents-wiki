@@ -7,6 +7,7 @@ The published data and verification dates are independent of this interface.
 """
 from collections import Counter
 import hashlib
+import location_evidence
 import html
 import json
 from pathlib import Path
@@ -76,7 +77,7 @@ def reader_data(rows, plans, links):
         else:
             print(f"Review education plan wording for {key}. Excluded from the shortcut.",
                   file=sys.stderr)
-    return {"tools": rows, "education": education, **links}
+    return {"tools": rows, "education": education, "locations": location_evidence.load(rows), **links}
 
 
 def build(source, target):
@@ -95,6 +96,9 @@ def build(source, target):
         "EVIDENCE": html.escape(resource["evidence_statement"]),
         "READER_STYLE": (ROOT / "index_reader.css").read_text(encoding="utf-8"),
         "READER_DATA": script_json(content),
+        "SEARCH_TERMS": script_json(read_json(ROOT / "search_terms.json")),
+        "LOCATION_SCRIPT": (ROOT / "model_location.js").read_text(encoding="utf-8"),
+        "TASK_SCRIPT": (ROOT / "task_search.js").read_text(encoding="utf-8"),
         "READER_SCRIPT": (ROOT / "index_reader.js").read_text(encoding="utf-8"),
     }
     template = (ROOT / "index_reader.html").read_text(encoding="utf-8")

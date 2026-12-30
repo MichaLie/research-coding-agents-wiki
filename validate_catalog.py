@@ -72,6 +72,13 @@ def main(release: bool = False) -> int:
         errors.append(f"{data_path}: expected a non-empty JSON array")
         records = []
 
+    if profile == "coding-agents" and records:
+        try:
+            import location_evidence
+            location_evidence.load(records, strict=True)
+        except (ValueError, KeyError, TypeError, AttributeError, OSError, ImportError) as problem:
+            (errors if release else warnings).append(f"Check location evidence. {problem}")
+
     item_schema = schema["items"]
     required = set(item_schema["required"])
     properties = item_schema["properties"]

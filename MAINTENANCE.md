@@ -47,6 +47,24 @@ Counts are derived from `tools.json`; never hard-code them in agent instructions
 5. Apply a large review through a dated idempotent migration and document removals, replacements, uncertainty, and tier-specific caveats in `evidence/`.
 6. Build, validate, audit links, and inspect every table/filter/data-sensitivity state in the browser.
 
+## Review where inference runs
+
+Run `python3 -B location_evidence.py` after editing the catalogue and before rebuilding. Review every missing, changed or retired ID that it reports. The source of these reviewed decisions is `location_review.json`, keyed by the stable ID in `tools.json`. An unreviewed change is excluded from location results. The release validator requires a complete review. Keep ordinary discovery and the privacy classification separate.
+
+1. For a new or changed entry, read the current product documentation and verify the exact client, backend, available version, host and required controls. Record support in the catalogue first. Save a literal excerpt as `evidence` and its path as `field`, for example `model_backend` or `special_route.required_controls.0`. Keep uncertainty explicit. Set `client` only for documented local software. A web page alone is insufficient.
+2. Set `device` only when the documented route can run the model on the same machine. Record the setup and the interfaces for that specific route. Use any of `cli`, `ide`, `desktop`, `server`, `notebook`, `web` or `sdk` as applicable. A vendor service, a generic private endpoint, a local client or `runs_locally` alone is insufficient. Leave `setup` empty and `interfaces` as an empty list for an unconfirmed device. Check which interfaces support the local client and the controlled route separately in `client_interfaces` and `controlled_interfaces`. A terminal option in one client does not make the IDE extension eligible. Where a record explicitly supports an additional restriction, add only the confirmed values in `contexts` (see `location_evidence.py`). Check editor integrations and server or notebook deployments individually. Runtime names are matched against the reviewed setup. A same-device setup still needs a qualifying controlled route with the required safeguards. Never change a data suitability rating to make a tool show up.
+3. Match `education` to the current reviewed `education_plans.json` entry. After reviewing the evidence for that ID, obtain its binding with `python3 -B -c 'import json,location_evidence as e,sys; print(e.signature(next(r for r in json.load(open("tools.json")) if r["id"]==sys.argv[1])))' TOOL_ID`. Store the digest in `sha256`. Never refresh hashes in bulk to bypass a changed source. A date-only verification does not invalidate a decision. Remove retired IDs and review replacements separately.
+4. Run `python3 -B location_evidence.py` and `python3 -B -m unittest discover -s maintenance -p 'test_location_evidence.py'`. Inspect the device list, including any client-specific setup, in the rebuilt reader. Hand the location files to the Navigator maintainer with the exact catalogue snapshot. The Navigator monthly guide describes the copy and cross-check.
+
+## Chrome fallback for source checks
+
+Use this check during each monthly update and for individual corrections. Keep the automated URL audit intact. After its retry, group unresolved URLs by exact address and retain every affected record ID and field. Include restricted responses, timeouts, network errors, server failures, apparent missing pages, unexpected redirects and pages that require JavaScript. Also use Chrome when the evidence needed to check a claim is missing from the automated response.
+
+1. Open each original public URL in Chrome. Check the final destination, title and relevant passage. Look for an error page behind a successful response, an unrelated redirect, a sign-in wall or a challenge. If a PDF preview is blank, check whether the downloaded document opens and contains the expected text. Respect access controls. If Chrome is unavailable or access remains blocked, record the limitation.
+2. Check the claim against current first-party evidence. Check the exact product, plan, client, model provider, processing location, retention, training, opt-outs and required controls. Separate application storage from provider retention. A local client alone says nothing about where the model runs.
+3. Save a dated note or table in `evidence/` with the affected IDs and fields, original and final public URLs, automated result, Chrome outcome, source section, checked date and decision. Remove sensitive query parameters and keep any sign-in details out of the evidence. Distinguish a readable source from a supported, contradicted or unresolved claim.
+4. Keep a working link. For a moved or missing source, find and check an official replacement before editing the canonical data. If a claim remains uncertain, qualify it or follow this catalogue’s hold or removal rules. Keep the previous `verified` date until the record’s claims are checked. Never replace a failed automated result with a browser success or relax a release check. Report both outcomes and any unresolved issues in the handoff. Rebuild and revalidate changed data and downstream search packages.
+
 ## Local verification
 
 ```bash
@@ -81,3 +99,19 @@ Provenance separates `baseline_commit`/`baseline_commit_url` (the revision from 
 ## Publication boundary
 
 Local editing, testing, and commits are preparation. Push, merge, Pages deployment, DOI minting, release creation, and public FAIR badges require explicit human approval after release validation and preview review. No agent adapter or skill authorizes publication by itself.
+
+## Monthly reader search checks
+
+The three indexes each build their own offline search. The reader builds its term index from the current published records whenever the page opens. Ordinary keyword indexing is automatic. A coding tool needs a separate review before it appears in the location filters. After the usual build, check one changed record by ID and by a realistic description of its inputs or result. Confirm that any removed record has disappeared from results and spelling suggestions. Match local client, local inference, licensing and data handling against the existing filter predicates. Test both a local client with remote inference and a controlled setup. Keep the chosen data class when changing search mode.
+
+Edit the reader sources, `task_search.js` and `search_terms.json` only when changing search behaviour or vocabulary. Keep record IDs out of the vocabulary. Compare shared terms with the other readers and the Navigator vocabulary. A phrase may have several spellings but should have one meaning within this index. Keep supporting text specific to the claim. Preserve EDAM attribution and the CC BY-SA 4.0 licence on the adapted vocabulary.
+
+Run these checks with the reader's Playwright setup after rebuilding. The task check temporarily adds, changes and removes an in-memory fixture. Also check a misspelling, clear the search and try **Search as keywords** with existing filters on a phone and a desktop.
+
+```sh
+python3 -m unittest discover -s maintenance -p 'test_*.py'
+node maintenance/check_reader.cjs chromium
+node maintenance/check_task_search.cjs
+```
+
+The cross-catalogue browser and agent packages are separate snapshots. If data changed, refresh the portal lock and both packages together. Verify the three data hashes and check both Navigator links against that version before publication.

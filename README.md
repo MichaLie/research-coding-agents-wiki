@@ -21,7 +21,7 @@ Choose a data class, then search by tool, former name, task or ID. The selected 
 
 For a named tool, the reader separates exact matches and related products from keyword mentions. If a filter hides the tool, the reader explains what happened. Expand a row to read the conditions, remaining risks, plan details and sources. The record link uses the stable tool ID. Opening the link in a fresh tab does not carry over your search or data class.
 
-The **Local client** filter refers to the application or deployment. **Local inference** refers to where the model runs in the recorded special-category setup. **Institution-controlled** also includes institution-controlled endpoints. Check the specific settings before drawing a conclusion about a workflow.
+Choose **Local client** if you need an app on your computer. The model may run elsewhere. Choose **Model on this device** for a documented setup that can run inference on that computer. **Institution-controlled** also includes servers and private endpoints. See the setup on each result. A local model can still make network requests. Check telemetry, provider settings and data policy separately.
 
 ## Safety boundary
 

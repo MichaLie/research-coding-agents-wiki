@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const {tools, education, routes, warnings} = JSON.parse($('catalogue-data').textContent);
+  const {tools, education, routes, warnings, locations} = JSON.parse($('catalogue-data').textContent);
   const educationIDs = new Set(education);
   const byID = new Map(tools.map(row => [row.id, row]));
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c =>
@@ -37,6 +37,7 @@
   // A local executable, a data-handling label and a controlled inference route
   // are distinct facts. The last one requires all of the recorded conditions.
   function controlled(row) {
+    if (!locations[row.id]?.controlled) return false;
     const r = row.special_route;
     return r.boundary === 'customer-controlled' &&
       ['local-only','customer-controlled-endpoint'].includes(r.inference) &&
@@ -44,11 +45,11 @@
        (row.suitability.special === 'ok' && r.status === 'ready'));
   }
   const requirements = {
-    inference: {label:'Local inference', test:r => controlled(r) && r.special_route.inference === 'local-only',
-                help:'The recorded controlled setup runs the model locally.'},
+    inference: {label:'Model on this device', test:r => controlled(r) && locations[r.id].route === r.special_route.inference && locations[r.id].inference,
+                help:CodingLocation.messages.inference},
     controlled:{label:'Institution-controlled', test:controlled,
                 help:'Includes local inference and institution-controlled endpoints.'},
-    client:    {label:'Local client', test:r => r.runs_locally,
+    client:    {label:'Local client', test:r => Boolean(locations[r.id]?.client),
                 help:'The software can run locally. It may still use a remote model.'},
     education: {label:'Education or research plans', test:r => educationIDs.has(r.id),
                 help:'Selected plan descriptions. Check eligibility and fees.'},
@@ -75,6 +76,19 @@
     for (const key of filters.togchips) if (!requirements[key].test(row)) return false;
     return true;
   }
+  const taskSearch = createTaskSearch({
+    records:tools, displayName:name, coding:true, locations,
+    fields:r=>({topic:[name(r),...r.use_cases].join(' '), use:r.notes, context:r.deployment,
+      identity:[r.vendor,r.name,...(r.aliases || []),typeNames[r.type]].join(' ')}),
+    constraints:{
+      cli:r=>r.type==='cli', ide:r=>r.type==='ide',
+      inference:requirements.inference.test, controlled:requirements.controlled.test,
+      core:r=>r.openness==='open-core' && r.license_status==='confirmed' && Boolean(r.software_license),
+      client:requirements.client.test, oss:requirements.oss.test, education:requirements.education.test,
+      zdr:r=>r.data_handling==='zdr', noTrain:r=>r.data_handling==='no-train'
+    }
+  });
+
   function search() {
     const query = fold(q.value);
     const isID = query.startsWith('rca-');
@@ -91,7 +105,9 @@
       for (const id of byID.keys()) if (id.startsWith(query)) named.add(id);
     }
     const candidates = tools.filter(matchesFilters);
-    const broad = isID ? [] : candidates.filter(r => tokens.every(t => searchText.get(r.id).includes(t)));
+    const scores = taskSearch.begin(query, !isID && !exact.size);
+    const broad = isID ? [] : candidates.filter(r => scores ? scores.has(r.id) :
+      tokens.every(t => searchText.get(r.id).includes(t)));
     const direct = candidates.filter(r => named.has(r.id));
     const hidden = tools.filter(r => named.has(r.id) && !matchesFilters(r));
     const narrow = isID || (exact.size > 0 && !selected.keywords);
@@ -100,6 +116,7 @@
     const suitability = r => selected.dc ? ratings[r.suitability[selected.dc]].order : 0;
     const order = Object.keys(typeNames);
     rows.sort((a,b) => rank(a) - rank(b) || suitability(a) - suitability(b)
+      || (scores ? scores.get(b.id) - scores.get(a.id) : 0)
       || (query || selected.dc ? 0 : order.indexOf(a.type) - order.indexOf(b.type))
       || Number(b.established) - Number(a.established) || alphabetical.compare(name(a), name(b)));
     return {rows, query, exact, named, hidden, isID, narrow, other: broad.length - direct.length};
@@ -145,7 +162,7 @@
   }
   const shortcuts = [
     ['I have clinical data', () => { selected.dc = 'special'; }],
-    ['Explore local inference', () => filters.togchips.add('inference')],
+    ['Model on this device', () => filters.togchips.add('inference')],
     ['Find education or research plans', () => filters.togchips.add('education')],
     ['Include notebooks and data tools', () => filters.typechips.add('data')],
     ['Include frontier models', () => filters.capchips.add('frontier')]
@@ -210,12 +227,13 @@
       : dc ? 'The selected column shows the rating for your data. Unsuitable tools stay visible and are marked.'
       : 'Select a class to prioritise suitable tools and see the conditions for use.';
     if (!rows.length) $('count').textContent = 'No matching tools' + (dc ? ' · ' + classes[dc] + ' data' : '');
+    if (taskSearch.location?.blocked) $('count').textContent = taskSearch.location.kind==='ask'?'Choose a setup':'Setup unconfirmed';
     if (filters.togchips.has('client')) {
-      $('route-help').textContent = 'A local client can use a remote model. Use Local inference to narrow the list to recorded local model setups.';
+      $('route-help').textContent = 'A local client can use a remote model. Choose Model on this device to narrow the list.';
     } else if (filters.togchips.has('inference') || filters.togchips.has('controlled')) {
       $('route-help').textContent = 'Model location is based on the recorded controlled setup. Check the settings, telemetry and integrations before use.';
     } else if (filters.dhchips.has('local')) {
-      $('route-help').textContent = 'Local / self-hosted is a general handling label. To require the model itself to run locally, select Local inference.';
+      $('route-help').textContent = 'Local / self-hosted is a general handling label. To require the model itself to run locally, select Model on this device.';
     } else if (filters.togchips.has('education')) {
       $('route-help').textContent = 'These are selected education or research plans. Check fees, eligibility and current availability.';
     } else $('route-help').textContent = '';
@@ -244,10 +262,10 @@
     note.hidden = bits.length === 0;
     note.innerHTML = bits.join(' ');
     $('legend').hidden = !rows.length;
-    $('empty').hidden = Boolean(rows.length);
+    $('empty').hidden = Boolean(rows.length) || Boolean(taskSearch.location?.blocked);
     document.querySelector('.tablewrap').hidden = !rows.length;
     if (!rows.length) {
-      $('empty').innerHTML = (hidden.length || isID ? '' : '<strong>No tools match this combination.</strong> ') +
+      $('empty').innerHTML = (taskSearch.location ? '<strong>No documented match for this setup.</strong> ' : hidden.length || isID ? '' : '<strong>No tools match this combination.</strong> Try fewer words or a broader term. ') +
         (query ? '<button type="button" class="inline" data-action="clear-query">Clear search and keep filters</button>'
                : '<button type="button" class="inline" data-action="unfilter">Clear filters and keep data class</button>');
     } else $('empty').replaceChildren();
@@ -266,7 +284,7 @@
   }
   function routeLabel(row) {
     if (!controlled(row)) return 'No qualifying setup recorded';
-    return row.special_route.inference === 'local-only' ? 'Local inference' : 'Institution-controlled endpoint';
+    return requirements.inference.test(row) && row.special_route.inference==='local-only' ? 'Model on this device' : 'Institution-controlled setup';
   }
   function showSuitability(row, dc) {
     const data = row.special_route;
@@ -307,6 +325,7 @@
       '<div class="detail"><div class="detail-head"><h3>' + esc(name(row)) + '</h3>' +
       '<span class="dates">' + dates(row) + '</span>' +
       '<a class="permalink" href="#' + esc(row.id) + '" title="Link to this record only">' + esc(row.id) + ' ↗</a></div>' +
+      (locations[row.id]?.setup ? field('On this device',locations[row.id].setup) : '') +
       (warning ? '<p class="reader-warning">' + esc(warning.text) + ' ' + anchor(warning.source, warning.label) + '</p>' : '') +
       (selected.dc ? '' : section('What it does',description,true)) +
       ordered.map(dc => showSuitability(row,dc)).join('') +
@@ -332,7 +351,8 @@
     const linkNames = {docs:'Docs', pricing:'Pricing', privacy:'Privacy'};
     const links = Object.entries(linkNames).filter(([k]) => row.links[k])
       .map(([k,label]) => anchor(row.links[k],label)).join(' ');
-    const route = controlled(row) ? '<small class="setup">' + esc(routeLabel(row)) + ' option</small>' : '';
+    const route = controlled(row) ? '<small class="setup">' + esc(requirements.inference.test(row)?'Model on this device':routeLabel(row)) + '</small>' : locations[row.id]?.client ? '<small class="setup">Local client · check backend</small>' : '';
+    const localInterface = CodingLocation.deviceInterface(locations[row.id], filters.togchips.has('inference')?'inference':taskSearch.location?.kind);
     const rowClass = 'row' + (opened ? ' open' : '') + (exact ? ' exact-match' : '') +
       (decision === 'no' ? ' dim' : '');
     return '<tr class="' + rowClass + '" id="' + id + '">' +
@@ -343,7 +363,7 @@
       '<span class="vendor">' + esc(row.vendor) + '</span>' +
       (aliases.length ? '<span class="former">Also listed as ' + esc(aliases.join(', ')) + '</span>' : '') +
       flag + '</th>' +
-      '<td data-label="Type"><span title="' + esc(typeNames[row.type]) + '">' + typeShort[row.type] + '</span></td>' +
+      '<td data-label="Type"><span title="' + esc(typeNames[row.type]) + '">' + (localInterface ? esc(localInterface.replace('Command line','CLI')) : typeShort[row.type]) + '</span></td>' +
       '<td data-label="Data handling"><span class="pill dh-' + esc(row.data_handling) + '">' +
       esc(handling[row.data_handling]) + '</span>' + route +
       (row.tier_gate ? '<button type="button" class="tier" aria-label="Plan &amp; settings for ' + title + '">Plan &amp; settings</button>' : '') + '</td>' +
@@ -355,6 +375,7 @@
     const result = search();
     syncControls();
     explain(result);
+    taskSearch.describe(result.rows.length, !result.isID && !result.exact.size && !filterCount());
     let group = '';
     const countsByType = {};
     for (const row of result.rows) countsByType[row.type] = (countsByType[row.type] || 0) + 1;
@@ -527,7 +548,7 @@
   $('footcounts').textContent = tools.length + ' tools · ' +
     tools.filter(requirements.client.test).length + ' with a local client or deployment · ' +
     controlledCount + ' with a recorded institution-controlled route · ' +
-    tools.filter(requirements.inference.test).length + ' with a local inference route.';
+    tools.filter(requirements.inference.test).length + ' with a model setup on this device.';
   $('local').hidden = !(location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
   // Prevent a restored form value from disagreeing with the underlying filter.
   window.addEventListener('pageshow', () => {

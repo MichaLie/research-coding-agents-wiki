@@ -1,0 +1,371 @@
+{
+  "credit": "Selected terms adapted from Research Tool Navigator, EDAM and EDAM Bioimaging contributors. Modified local groupings, CC BY-SA 4.0.",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://github.com/MichaLie/research-tool-navigator",
+  "terms": [
+    {
+      "key": "analysis",
+      "label": "analysis",
+      "field": "output",
+      "phrases": [
+        "analyze",
+        "analyse",
+        "analyses",
+        "analysis",
+        "analysing",
+        "analyzing",
+        "analysed",
+        "analyzed",
+        "analyser",
+        "analyzer"
+      ],
+      "evidence": [
+        "analysis",
+        "analyses",
+        "analyze",
+        "analyse",
+        "analysing",
+        "analyzing",
+        "analysed",
+        "analyzed",
+        "analytical",
+        "analytics",
+        "analyzes"
+      ]
+    },
+    {
+      "key": "workflow",
+      "label": "workflows",
+      "field": "any",
+      "navigator": "outputs.workflow",
+      "phrases": [
+        "workflows",
+        "pipeline",
+        "pipelines",
+        "workflow"
+      ],
+      "evidence": [
+        "workflows",
+        "pipeline",
+        "pipelines",
+        "workflow"
+      ]
+    },
+    {
+      "key": "plots",
+      "label": "plots",
+      "field": "output",
+      "phrases": [
+        "plot",
+        "plots",
+        "figures",
+        "visualise",
+        "visualize",
+        "chart",
+        "charts",
+        "visualisation",
+        "visualization"
+      ],
+      "evidence": [
+        "plot",
+        "plots",
+        "plotting",
+        "figures",
+        "visualise",
+        "visualize",
+        "charts",
+        "chart",
+        "visualizations",
+        "visualisations",
+        "visualization",
+        "visualisation",
+        "charting",
+        "graphs"
+      ]
+    },
+    {
+      "key": "sheets",
+      "label": "spreadsheets",
+      "field": "input",
+      "navigator": "inputs.tables",
+      "phrases": [
+        "spreadsheet files",
+        "spreadsheet data",
+        "spreadsheets",
+        "spreadsheet"
+      ],
+      "evidence": [
+        "spreadsheet",
+        "spreadsheets",
+        "excel",
+        "google sheets",
+        "workbook",
+        "workbooks",
+        "xlsx"
+      ]
+    },
+    {
+      "key": "excel",
+      "label": "Excel",
+      "field": "input",
+      "phrases": [
+        "excel",
+        "excel sheet",
+        "excel spreadsheet",
+        "excel spreadsheets",
+        "excel file",
+        "excel files",
+        "xlsx",
+        "xlsx files"
+      ],
+      "evidence": [
+        "excel",
+        "xlsx"
+      ]
+    },
+    {
+      "key": "debug",
+      "label": "debugging",
+      "field": "any",
+      "phrases": [
+        "debug",
+        "fix bugs",
+        "fix a bug",
+        "debugging",
+        "troubleshoot",
+        "troubleshooting",
+        "fix errors"
+      ],
+      "evidence": [
+        "debug",
+        "debugging",
+        "debugs",
+        "troubleshooting",
+        "troubleshoot",
+        "bug fix",
+        "bug fixes",
+        "bug fixing",
+        "fixing bugs",
+        "bug repair",
+        "issue resolution",
+        "software repair",
+        "program repair"
+      ]
+    },
+    {
+      "key": "notebook",
+      "label": "notebooks",
+      "field": "any",
+      "phrases": [
+        "notebook",
+        "notebooks",
+        "ipynb"
+      ],
+      "evidence": [
+        "notebooks",
+        "notebook",
+        "ipynb",
+        "jupyter",
+        "jupyterlab"
+      ]
+    },
+    {
+      "key": "jupyter",
+      "label": "Jupyter",
+      "field": "any",
+      "phrases": [
+        "jupyter notebooks",
+        "jupyter notebook",
+        "jupyter"
+      ],
+      "evidence": [
+        "jupyter",
+        "jupyterlab"
+      ]
+    },
+    {
+      "key": "rcode",
+      "label": "R programming",
+      "field": "any",
+      "phrases": [
+        "r programming",
+        "r language",
+        "r code",
+        "r scripts",
+        "coding in r",
+        "program in r",
+        "coding with r",
+        "r programming language",
+        "r"
+      ],
+      "evidence": [
+        "r",
+        "rstudio",
+        "rstats"
+      ]
+    },
+    {
+      "key": "python",
+      "label": "Python",
+      "field": "any",
+      "phrases": [
+        "python",
+        "python coding",
+        "python programming",
+        "coding in python",
+        "python code",
+        "python scripts",
+        "program in python"
+      ],
+      "evidence": [
+        "python",
+        "python3"
+      ]
+    },
+    {
+      "key": "inference",
+      "label": "local inference",
+      "field": "require",
+      "phrases": [
+        "local inference",
+        "locally hosted model",
+        "run a model locally",
+        "runs a model locally",
+        "run the model locally",
+        "runs the model locally",
+        "model runs locally",
+        "models run locally",
+        "running the model locally",
+        "run models locally",
+        "run llms locally",
+        "runs llms locally",
+        "local model",
+        "local models",
+        "on device inference",
+        "on device model",
+        "local llm",
+        "local llms",
+        "local model inference",
+        "local model execution",
+        "model on my computer",
+        "model on my laptop"
+      ]
+    },
+    {
+      "key": "controlled",
+      "label": "institution-controlled inference",
+      "field": "require",
+      "phrases": [
+        "institution controlled",
+        "institution controlled inference",
+        "customer controlled inference",
+        "institution controlled model",
+        "self hosted model",
+        "on premises model"
+      ]
+    },
+    {
+      "key": "client",
+      "label": "local client",
+      "field": "require",
+      "phrases": [
+        "local client",
+        "local clients",
+        "local app",
+        "local application",
+        "locally installed client",
+        "locally installed app",
+        "local software"
+      ]
+    },
+    {
+      "key": "core",
+      "label": "open-core software",
+      "field": "require",
+      "phrases": [
+        "open core",
+        "open core software",
+        "opencore"
+      ]
+    },
+    {
+      "key": "oss",
+      "label": "open-source software",
+      "field": "require",
+      "phrases": [
+        "open source",
+        "open source software",
+        "oss",
+        "opensource",
+        "open source tool",
+        "open source tools"
+      ]
+    },
+    {
+      "key": "cli",
+      "label": "terminal / CLI",
+      "field": "require",
+      "phrases": [
+        "cli",
+        "terminal",
+        "terminal based",
+        "command line",
+        "command line tools",
+        "command line interface",
+        "command line tool",
+        "terminal tool",
+        "terminal tools",
+        "cli tools",
+        "cli tool",
+        "shell based"
+      ]
+    },
+    {
+      "key": "ide",
+      "label": "IDE / editor",
+      "field": "require",
+      "phrases": [
+        "ide",
+        "ides",
+        "editor",
+        "editors",
+        "code editor",
+        "code editors",
+        "integrated development environment"
+      ]
+    },
+    {
+      "key": "education",
+      "label": "education or research plans",
+      "field": "require",
+      "phrases": [
+        "education plan",
+        "education plans",
+        "student plans",
+        "academic plans",
+        "research plans",
+        "education or research plans"
+      ]
+    },
+    {
+      "key": "zdr",
+      "label": "zero-retention label",
+      "field": "require",
+      "phrases": [
+        "zero retention",
+        "zero data retention",
+        "zdr"
+      ]
+    },
+    {
+      "key": "noTrain",
+      "label": "no-training label",
+      "field": "require",
+      "phrases": [
+        "no training",
+        "no training on my data",
+        "no training on data"
+      ]
+    }
+  ]
+}

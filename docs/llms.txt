@@ -49,4 +49,4 @@
 - **`license_status`:** `confirmed`, `source-available`, `proprietary`, `unconfirmed`.
 - **`status`:** `active`, `renamed`, `merged`, `discontinued`.
 - **`confidence`:** `high`, `medium`, `low`.
-- **`established` / `runs_locally`:** booleans (`established: true` marks widely adopted choices shown with a star on the web page).
+- **`established` / `runs_locally`:** booleans (`established: true` marks widely adopted choices shown with a star on the web page). The runs_locally field alone cannot establish where inference runs. Use the reviewed location setup for a same-device model. An installed client or an institution-controlled endpoint can call a remote model. Check network and privacy settings separately.

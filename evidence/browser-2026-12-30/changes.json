@@ -1,0 +1,129 @@
+{
+  "before": "e70fa53f0f15261cded0a9842f51450cd6d93a789de35a5697d5a50dc2df118e",
+  "result": "0916b3d7ddd219ebb01a9d588d11a18942eef466eacb903d0645e1b2fade9b51",
+  "edits": {
+    "rca-julius-ai": {
+      "model_backend": "Julius offers its own named model tiers and a paid selector for third-party models from OpenAI, Anthropic, xAI, Meta and Moonshot AI. Julius says it does not build the underlying models. Its changelog lists Julius 1.5 Lite, standard, Max and Ultra, Claude Fable 5.2 and GPT-6.2 Sol and Astra. The model selector still describes Julius 1.2 and older general models. Check availability in the workspace before choosing a plan. The provider behind each Julius tier and the recipients of data shared for model development are not specified.",
+      "data_handling_note": "Julius may share prompts, uploaded files and outputs with AI technology providers for their own model development. The privacy policy (21 October 2026, sections 3–4) distinguishes this from training Julius’s own models. Section 4 of the terms (20 October 2026) also permits this sharing. A separate AI features clause permits use of inputs and outputs for improvement even where an agreement says otherwise. The policy places the email opt-out under California residents, while the security FAQ gives privacy@julius.ai without a residency limit. Confirm coverage and the effect on the terms in writing. The terms reference signed data processing agreements for customer personal data. The security FAQ says processing and storage take place in the US. The privacy policy allows transfers to other countries. Subprocessors include Google Cloud for files, E2B for code, Browserbase for web tasks and Raindrop for prompts, replies and tool traces. Signed-in browser tasks may involve session credentials. The policy asks users to keep health, biometric and genetic data out of the service. Containers stop after an hour of inactivity. Temporary files can last up to an hour of inactivity on Free and seven days on paid plans. Conversations and saved files remain until deleted. The Enterprise comparison lists permanent file storage. Account deletion covers accessible information within seven business days, subject to the policy’s retention exceptions. No fixed backup deletion deadline is published.",
+      "suitability_notes": {
+        "nonsensitive": "Use public or shareable material. For unpublished work, get confirmation of the email opt-out and check the agreement before uploading. Delete saved files and conversations separately.",
+        "personal": "Use only if the institution has approved a signed data processing agreement and confirmed the opt-out in writing. Check that the contract limits the content licence and AI improvement clause, covers all workspace accounts and regions, and addresses trace processing, transfers, retention and deletion. Avoid publication, replay links and the ChatGPT integration for these data. If these conditions cannot be met, do not upload personal data.",
+        "special": "Julius uses hosted inference, storage and execution. There is no documented institution-controlled model deployment. The privacy policy also asks users to exclude health, biometric and genetic information."
+      },
+      "compliance": [
+        "The security page reports SOC 2 Type II and TX-RAMP. The trust centre lists a SOC 2 report and a TX-RAMP Level 2 document. Check scope and applicability with the institution.",
+        "The terms refer to an executed data processing agreement. Check eligibility and actual contract language before processing personal data."
+      ],
+      "pricing": "Monthly US dollar prices shown on 30 December 2026 are $20 for Plus (2,000 credits), $45 for Pro (5,000) and $450 for Business (60,000 shared across a team of up to 50). Higher credit levels and custom Enterprise plans are available. Eligible new Free web accounts receive 75 welcome credits and 25 daily credits. Paid accounts receive 100 daily credits. Daily credits expire at midnight UTC. Annual purchased credits are granted upfront and expire at term end.",
+      "academic": "Julius offers no new student or academic discount. An existing student discount should carry over when switching an active subscription. Instructors and workplaces can supply institutional access codes. Confirm the plan and term with the issuer.",
+      "notes": "Analyse files or connected databases in a hosted Python or R session, inspect the generated code, and create reports, presentations or web apps. Julius can also be called from ChatGPT. Confirm what crosses between the services before connecting them. Published artifacts are visible to anyone with the link, and later edits appear at the same address. Public replay links expose the conversation. Review the shared content and unpublish it when access is no longer needed.",
+      "verified": "2026-12-30",
+      "tier_gate": "For personal data, obtain written confirmation of the provider-sharing opt-out for every workspace account and an institutional agreement covering the terms, processors, locations and deletion. Check audit logging and file retention for the chosen plan. Enterprise storage can be permanent.",
+      "date_modified": "2026-12-30",
+      "special_route": {
+        "status": "not-appropriate",
+        "boundary": "none",
+        "inference": "none",
+        "required_controls": [],
+        "residual_risks": [
+          "Hosted inference, code execution and storage rely on outside providers. The policy allows international transfers.",
+          "The terms allow sharing for model development. Confirm the scope of any email opt-out and the treatment of prompts and traces.",
+          "Stopping a container leaves saved files and chats in place. Published artifacts and replay links can expose content to anyone who has the link.",
+          "Account deletion is subject to retention exceptions. The privacy policy excludes health, biometric and genetic information."
+        ]
+      }
+    },
+    "rca-matlab-copilot": {
+      "deployment": "MATLAB desktop on macOS, Windows or Linux. Install the Copilot add-on in R2026b or later and sign in with a licensed MathWorks Account. Earlier supported releases include it with MATLAB when licensed. Inference is always in the cloud. The default MathWorks Copilot Services route requires internet access and an active Software Maintenance Service subscription and is unavailable in China. From R2026b, Bring Your Own Key uses MATLAB Connector on each computer to reach an organization’s OpenAI or Microsoft Azure account. The macOS connector requires Apple silicon.",
+      "model_backend": "The R2026b release notes describe a September 2026 update for supported releases from R2025a. Chat, Explain Code, Explain Error, Generate Comments, Generate Help, Generate Test and Get Insights use GPT-5.4 mini or nano. Explain Parfor and Training Advisor use GPT-5 mini. MathWorks does not identify the default cloud host. With Bring Your Own Key, follow the current provider requirements for OpenAI or deploy the listed models in Microsoft Foundry for Azure. No on-device model is documented.",
+      "data_handling_note": "MathWorks says it does not train AI models on data submitted to MATLAB Copilot. For its hosted service, section 10 of the privacy policy describes processing by a contracted cloud provider and says neither party stores request information after processing. Optional thumbs-up or thumbs-down feedback is stored for product improvement. The general storage notice does not specify the region for Copilot requests. Nearby code can be included. R2026b adds the active file to chat by default and Explain Error can include additional files from the stack trace. Get Insights sends a sample of table data to the model. The documentation does not say whether it also transmits the locally calculated summary or correlations. For Bring Your Own Key, check the institution’s provider agreement, endpoint, retention and any processing by MathWorks. The hosted service statement alone cannot establish those terms. MATLAB usage reporting covers hardware, operating system, features and errors. MathWorks says it excludes file contents. Review that preference and the separate MATLAB Connector feedback option.",
+      "suitability_notes": {
+        "personal": "Use an approved institutional licence. Confirm the processor and region with MathWorks or with the institution’s OpenAI or Azure provider. Check the data processing agreement, turn off unnecessary telemetry and automatic file context, and keep identifiers out of code, stack traces and feedback. Avoid table insights for personal data because they send a sample to the model.",
+        "special": "Both documented configurations use cloud inference. A local MATLAB installation or institutional API key does not establish an institution-controlled model deployment."
+      },
+      "compliance": [
+        "MathWorks lists SOC 2, HECVAT, a data processing agreement and a GDPR subprocessor list on request. The Trust Center links a SOC 3 report and EU Standard Contractual Clauses. Confirm which documents cover Copilot."
+      ],
+      "pricing": "On 30 December 2026 the Czech price selector showed €466 per year for a standard individual MATLAB Copilot licence and €126 for an academic individual licence, before tax. MATLAB is required separately. Prices vary by region and licence. The default route requires Software Maintenance Service. Bring Your Own Key does not require MathWorks Copilot Services and the institution covers provider use.",
+      "academic": "The FAQ lists campus-wide access and the Institute-Wide License among offerings that include MATLAB Copilot. Individual academic licences are also available. Check institutional entitlement before purchasing. The Czech annual academic price shown on 30 December 2026 was €126 before tax, excluding MATLAB.",
+      "notes": "MATLAB Copilot assists with editing, explanations, tests and table analysis. In Settings you can disable Copilot, pause completions or turn off automatic chat context. The release notes list table insights under R2026a (July 2026), while the feature guide labels them R2026b. Check availability in the installed version.",
+      "verified": "2026-12-30",
+      "tier_gate": "Check the MATLAB and Copilot licences and, for the default service, the Software Maintenance Service subscription. For personal data, verify the processing agreement and location for the actual route. Bring Your Own Key requires R2026b or later and a supported organizational account.",
+      "special_route": {
+        "status": "not-appropriate",
+        "boundary": "none",
+        "inference": "none",
+        "required_controls": [],
+        "residual_risks": [
+          "Requests go to a cloud endpoint. Confirm hosting, routing and retention for the specific deployment.",
+          "Active files, error context and table samples may leave the device. Optional feedback is stored separately."
+        ]
+      },
+      "date_modified": "2026-12-30"
+    },
+    "rca-snowflake-coco": {
+      "deployment": "CoCo runs in Snowsight, in a desktop application or from a local CLI. Snowsight and scheduled automations use Snowflake-managed sandboxes. CLI and Desktop can work with local files and shell commands. The CLI can also run tools in a managed container with --cloud. All model inference is remote. Check the account’s cross-region setting before use.",
+      "model_backend": "Select a model available to the active role or use Auto, Auto Intelligent or Auto Efficient. The 29 December 2026 consumption table includes model-specific rates for CoCo, including GPT-6.2. Availability depends on cloud, region, account permissions and release status. Check the CoCo column in the current availability table and the active account. An unrestricted model grant can include future models. Provider terms vary by model.",
+      "data_handling_note": "Snowflake classifies CoCo inputs as Usage Data and outputs as Customer Data. Its AI Trust and Safety FAQ says neither category is used to train models for other customers. That assurance does not rule out operational access, retention or product feedback. CoCo traces can include prompts, responses, tool choices and token counts in SNOWFLAKE.LOCAL.AI_OBSERVABILITY_EVENTS. The CoCo reader role can query events across users, and the observability administrator can delete rows for retention management. No general expiry is stated for this table. Ratings send the request ID and comment to Snowflake separately. CLI and Desktop keep local histories that can include code, SQL, file contents and results. Desktop can save memories. The CLI can also cache SQL results and write debug logs. The CLI documents --private for disabling session persistence and server-side logging. Managed forceNoHistoryMode governs history on CLI and Desktop. Check trace, cache and debug settings separately. Desktop Private Mode stops session review for skill suggestions. Automation threads and run history are kept for two months. Workspace files can outlast a run and reports may be emailed. The 180-day inactivity and 365-day lifetime limits for Cortex Agent REST threads are not established for all interactive CoCo sessions. Cross-region requests can be processed outside the account region. Snowflake describes transient processing there. Confirm actual geographic settings and the applicable model terms.",
+      "suitability_notes": {
+        "personal": "Confirm that the institution’s agreement and data processing terms cover both inputs and outputs. Restrict roles, models and regional routing. Set a retention policy for traces, threads and local copies. Limit web access, sandbox egress, browser access, sharing and unattended execution. Check the EXECUTE AGENT TASK grant to PUBLIC and the audience for workspace files, published artifacts and email reports.",
+        "special": "CoCo uses remotely managed model infrastructure. Neither a local client nor a regional processing restriction qualifies as an institution-controlled model deployment under this catalogue’s rule."
+      },
+      "pricing": "Pay-as-you-go use is metered by model and token type. The 29 December 2026 Service Consumption Table lists on-demand AI Credits at $2.00 Global and $2.20 Regional. Auto Efficient adds 0.10 AI Credits per million input, cache-write and output tokens. Cloud Agents currently has no separate fee. Task, compute and storage costs can also apply. The 30-day individual CLI and Desktop trial converts to a paid subscription unless cancelled. Access pauses when the included usage is exhausted until the next billing period.",
+      "academic": "No CoCo-specific education offer was identified in the product and pricing documentation reviewed on 30 December 2026. Ask the institution’s Snowflake administrator about access and billing.",
+      "notes": "Use CoCo for development and analysis against data in Snowflake. The CLI supports editor integrations. Scheduled automations became generally available on 2 November 2026. CoCo mode in Snowsight, Auto mode and Desktop Artifacts have separate release status. Review what can run unattended, what gets published and which accounts receive results before enabling these features.",
+      "sources": [
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-snowsight/cloud-agents",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/configure-model-settings",
+        "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cross-region-inference",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/security",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cli-reference",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/observability",
+        "https://docs.snowflake.com/en/sql-reference/local/ai_observability_events",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-snowsight",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/security",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/changelog",
+        "https://docs.snowflake.com/en/guides-overview-ai-features",
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-08-26-cortex-agents-coding-agent-ga",
+        "https://www.snowflake.com/en/legal/compliance/snowflake-ai-trust-and-safety/",
+        "https://www.snowflake.com/en/legal/optional-offerings/offering-specific-terms/ai-features/model-pass-through-terms/",
+        "https://www.snowflake.com/en/blog/engineering/cross-region-ai-inference-data-sovereignty/",
+        "https://www.snowflake.com/en/legal/privacy/privacy-policy/",
+        "https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-automations",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/release-notes/v1-24-0",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/release-notes",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-admin",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/memory",
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-02-cortex-code-automations-ga",
+        "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-threads",
+        "https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/managed-settings",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/settings",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-snowsight/coco-mode",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cloud-sandbox",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/faq",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/onboarding-and-authentication",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/release-notes/v2-0-0",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-in-your-editor",
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-agent-sdk-ga",
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-17-coco-auto-mode-preview",
+        "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/release-notes/v2-1-2"
+      ],
+      "verified": "2026-12-30",
+      "tier_gate": "For personal data, require an approved institutional account and written coverage of CoCo inputs as Usage Data. Limit models, processing regions and permissions. Review logging, history, sharing and retention before enabling access.",
+      "special_route": {
+        "status": "not-appropriate",
+        "boundary": "none",
+        "inference": "none",
+        "required_controls": [],
+        "residual_risks": [
+          "Model inference runs on managed infrastructure. Account grants and cross-region settings govern access and processing locations.",
+          "Private sessions and no-history controls have different scopes. Account traces, local caches, persistent workspace files and transmitted feedback require separate review."
+        ]
+      },
+      "date_modified": "2026-12-30"
+    }
+  }
+}
