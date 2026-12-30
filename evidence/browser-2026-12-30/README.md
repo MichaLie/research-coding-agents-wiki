@@ -1,0 +1,21 @@
+# Browser follow-up · 30 December 2026
+
+All three previously deferred coding records were rechecked using public primary documents. The January draft now has 82 records with a verification date of 30 December 2026. Suitability ratings did not change. None of the three tools has a documented on-device model route. The review covers published terms and documentation, without testing subscriptions or private agreements.
+
+- The [automated audit](../link_audit.tsv) still reports 51 restricted addresses and nine JASP connection failures among 2,423 unique addresses. All 74 current URLs for the three reviewed tools were checked again. The other results are from the same day. The 60 [Chrome checks](browser-fallback.tsv) found 59 readable pages and one readable MathWorks PDF with a blank preview. This browser evidence is separate from the automated verdict.
+- [Field and source checks](sources.tsv) identify the exact sources, previous links, exceptions and decisions. [Applied changes](changes.json) preserve the starting and final SHA-256 values and the three record updates.
+- The [earlier corrections](../corrections-2026-12-30/README.md) refer to the preceding draft. Its dated migration must not be reapplied to the new edition.
+
+## Julius AI
+
+The [privacy policy](https://julius.ai/privacy-policy), [terms](https://julius.ai/tos), [security FAQ](https://julius.ai/security) and [data-use guide](https://julius.ai/docs/get-started/privacy-and-data-security) distinguish Julius’s own training practices from permitted sharing for third-party model development. The FAQ lists an email opt-out. The policy places it under California rights, so coverage elsewhere and the effect on the terms need written confirmation. [Saved files and conversations](https://julius.ai/docs/get-started/files) have different retention from temporary files. The [credits guide](https://julius.ai/docs/billing/credits-overview) explains the annual grant. Account-specific provider access and any negotiated agreement remain unverified.
+
+## MATLAB Copilot
+
+The [pricing selector](https://www.mathworks.com/pricing-licensing.html?prodcode=ZM) showed Czech annual individual prices before tax of €466 standard and €126 academic. MATLAB is required separately. [Licence and training FAQ](https://www.mathworks.com/products/matlab-copilot/faq.html), [privacy policy](https://www.mathworks.com/company/trust-center/privacy-policy.html), [release notes](https://www.mathworks.com/help/matlab-copilot/release-notes-content.html), [table insights](https://www.mathworks.com/help/matlab-copilot/ug/get-insights-for-tabular-data-using-matlab-copilot.html) and [organization-managed provider settings](https://www.mathworks.com/help/matlab-copilot/ug/connect-mathworks-copilot-products-to-your-llm.html) support separate notes on active-file context, table samples, stored feedback and hosted processing. The general storage PDF does not identify a Copilot processing region.
+
+## Snowflake CoCo
+
+The [overview and legal notices](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code) classify input as Usage Data and output as Customer Data. The [trust FAQ](https://www.snowflake.com/en/legal/compliance/snowflake-ai-trust-and-safety/) qualifies the training restriction. [Trace access](https://docs.snowflake.com/en/user-guide/cortex-code/observability), [automation retention](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-automations) and [regional routing](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cross-region-inference) are separate controls. Check the effective grants and routing in each account. No general expiry was inferred for interactive traces. Both Desktop and CLI qualify as installed clients only.
+
+The [consumption table](https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf) took effect on 29 December. Chrome could not export it, so it was checked in a separate web PDF reader. The model settings and observability Markdown links were blocked in Chrome. Replaced the 24 Markdown references with the corresponding official HTML pages after reading the pages. Added the [v2.1.2 browser control reference](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/release-notes/v2-1-2).

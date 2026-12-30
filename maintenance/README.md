@@ -24,7 +24,7 @@ Reports are written to `.maintenance-output/` and are ignored by Git. CI uploads
 
 ## Checking the interactive reader
 
-The normal build combines `index_reader.html`, `index_reader.css`, `index_reader.js` and the catalogue into `docs/index.html`. Edit the source files and rebuild. The browser does not need a server or a remote script to filter the catalogue.
+The normal build combines `index_reader.html`, `index_reader.css`, `index_reader.js`, `task_search.js`, `search_terms.json` and the catalogue into `docs/index.html`. Edit the source files and rebuild. The browser does not need a server or a remote script to filter the catalogue.
 
 - `reader_links.json` holds companion links and dated source warnings. Both the historical and contextual addresses must already belong to the same catalogue record. Review the warning when changing either citation. A contextual link can cover a different version or a narrower claim.
 - `education_plans.json` is a selected set of tool IDs and SHA-256 digests of the exact UTF-8 `academic` text. Review the relevant plan before adding an ID or refreshing a digest. A changed description is excluded from that filter until reviewed. A removed record also needs removal from this file.
@@ -46,3 +46,5 @@ node maintenance/check_reader.cjs firefox
 ```
 
 The tests use local files by default. To exercise a locally served copy, set `READER_URL` to its loopback URL including the page path. The browser checks block external traffic and test record identities, every data class, the contents of the expanded rows, filters alone and in pairs, clinical shortcuts, keyboard access, direct links and screen sizes. Confirm the results table and the long source lists visually as well. Run the separate link audit to check external source availability.
+
+See [monthly reader search checks](../MAINTENANCE.md#monthly-reader-search-checks) for the offline task and update tests.

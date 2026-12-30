@@ -20,10 +20,11 @@ const isLocal = value => {
     (url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname));
 };
 assert(isLocal(source), 'Use a file or a loopback URL');
+const review = require('../location_review.json');
 const controls = {
-  inference:r => r.special_route.inference === 'local-only',
+  inference:r => r.special_route.boundary === 'customer-controlled' && review[r.id].device,
   controlled:r => r.special_route.boundary === 'customer-controlled',
-  client:r => r.runs_locally,
+  client:r => review[r.id].client,
   education:r => education[r.id] === hash(r.academic),
   oss:r => r.openness === 'open-source',
   established:r => r.established,

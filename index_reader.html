@@ -52,13 +52,13 @@ __READER_STYLE__
   <div class="searchrow">
     <div class="searchfield">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M16 16l5 5"/></svg>
-      <input id="q" type="search" aria-label="Search tools" aria-describedby="search-help" placeholder="Search a tool, former name, task or ID" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="q" type="search" aria-label="Search tools" aria-describedby="search-help" placeholder="Name, ID or task, e.g. local inference" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
     </div>
     <button class="toolbtn" type="button" id="refine" title="Keep the search and data class">Clear filters</button>
     <button class="toolbtn" type="button" id="reset">Reset all</button>
   </div>
-  <span id="search-help" class="sr">Enter a tool name or keywords, never research data. All search terms must match. Exact names are shown separately. No query is sent.</span>
+  <span id="search-help" class="sr">Enter a tool name or keywords, never research data. Try a task or choose Search as keywords. Exact names are shown separately. No query is sent.</span>
   <details id="filter-panel">
     <summary>Filters <span id="filter-total"></span></summary>
     <div class="chips" id="typechips" role="group" aria-label="Type"><span class="lbl">Type</span></div>
@@ -73,13 +73,14 @@ __READER_STYLE__
       <p>These shortcuts keep your search. Only the clinical shortcut changes the data class.</p>
       <div class="qcrow" id="qc"></div>
     </details>
-    <details class="glossary" id="glossary"><summary>How the filters work</summary>
+    <details class="glossary" id="glossary"><summary>Search tips and filters</summary>
+      <p>Try <strong>open source editors</strong>. A local client can use a remote model. Task search recognises related terms. Choose <strong>Search as keywords</strong> to look for the words you typed. Try fewer words or a broader term if needed.</p>
       <p>The numbers beside filters cover the full catalogue. Combine options within a row to accept any of them. Every selected <strong>Require</strong> option must apply. “Clear filters” keeps the search and data class. “Reset all” clears everything.</p>
       <dl>
         <dt>Local / self-hosted</dt><dd>A general data-handling label. Each tool’s entry explains the plan and route behind it.</dd>
         <dt>Local client</dt><dd>An app or deployment can run on your system. Its model may still process requests remotely.</dd>
-        <dt>Local inference</dt><dd>The recorded special-category setup requires a local model. Check telemetry, network calls and integrations separately.</dd>
-        <dt>Institution-controlled</dt><dd>The recorded setup uses local inference or an endpoint controlled by your institution. Every required control still applies.</dd>
+        <dt>Model on this device</dt><dd>A documented setup runs the model on the same computer. Check telemetry, network calls and integrations separately.</dd>
+        <dt>Institution-controlled</dt><dd>The model can run on your computer or on infrastructure your institution controls. Every required control still applies.</dd>
         <dt>Education or research plans</dt><dd>Selected plans described in the catalogue. Check the eligibility rules, price and current availability.</dd>
         <dt>Zero-retention</dt><dd>Retention limits for a particular route. Product storage or exceptions may still apply.</dd>
         <dt>No training</dt><dd>A documented exclusion from training on the specified route. Check the tier, storage policy and exceptions.</dd>
@@ -99,6 +100,16 @@ __READER_STYLE__
   <div class="resultbar">
     <p class="countpill" id="count" role="status" aria-atomic="true"></p>
     <button type="button" class="inline" id="back">Edit search ↑</button>
+  </div>
+  <div id="relatedSearch" hidden>
+    <span role="status" id="matchTerms"></span>
+    <button type="button" class="inline" id="searchMode"></button>
+    <button type="button" class="inline" id="searchAlternative" hidden>Try open-core editors</button>
+    <span id="chooseLocation" hidden>
+      <button type="button" class="inline" value="local client">Local client</button>
+      <button type="button" class="inline" value="local inference">Model on this device</button>
+      <button type="button" class="inline" value="institution controlled inference">Institution-controlled</button>
+    </span>
   </div>
   <div id="readerNote" hidden></div>
   <p id="legend" class="legend"><span>Expand a tool for conditions, costs and sources.</span> <span><b class="s-ok">✓</b> Suitable</span> <span><b class="s-cfg">△</b> Conditions apply</span> <span><b class="s-no">×</b> Unsuitable</span></p>
@@ -125,10 +136,17 @@ __READER_STYLE__
   <p>For discovery only. Check current institutional, legal, security and ethics requirements before use.</p>
   <nav aria-label="Catalogue files"><a href="tools.json">JSON catalogue</a> <a href="metadata.jsonld">JSON-LD metadata</a> <a href="schema.json">JSON Schema</a> <a href="llms.txt">AI reading guide</a> <a href="https://github.com/MichaLie/research-coding-agents-wiki">Source and provenance</a></nav>
   <p>Curated by Michaela Liegertová. Dedicated to ELIXIR-CZ. Institutional affiliations do not imply endorsement. Original catalogue content is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. External resources and logos retain their own terms.</p>
+  <p>Search vocabulary adapted from Research Tool Navigator and the <a href="https://edamontology.org/">EDAM</a> and EDAM Bioimaging contributors · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 </footer>
 </div>
 <script id="catalogue-data" type="application/json">__READER_DATA__</script>
+<script id="search-terms" type="application/json">__SEARCH_TERMS__</script>
 <script>
+'use strict';
+{
+__LOCATION_SCRIPT__
+__TASK_SCRIPT__
 __READER_SCRIPT__
+}
 </script>
 </body></html>

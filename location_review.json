@@ -1,0 +1,1428 @@
+{
+  "rca-claude-code": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "local CLI/IDE/Desktop client with cloud inference",
+    "field": "deployment",
+    "sha256": "63aeb04284d07fbc07ddddd7a61d077ba8523bf71001c13ad7c3925367e8f6ea",
+    "education": true,
+    "client_interfaces": [
+      "cli",
+      "ide",
+      "desktop"
+    ]
+  },
+  "rca-openai-codex": {
+    "client": true,
+    "device": true,
+    "setup": "Codex CLI in --oss mode with a local Ollama or LM Studio model",
+    "evidence": "CLI --oss mode with local Ollama or LM Studio",
+    "field": "deployment",
+    "sha256": "df663cb599af8fa500a161177ea1ed23c4d1125f10916b010b88021e4e05f46f",
+    "education": true,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli",
+      "ide",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-gemini-cli": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "Two features can look like local inference but are not documented as a local-inference route",
+    "field": "notes",
+    "sha256": "bb5e33cbaca18dd8ba49f9507697ff8f0b4f3608232acb85f05ca91535ca828a",
+    "education": false,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-aider": {
+    "client": true,
+    "device": true,
+    "setup": "Aider CLI pointed at Ollama or LM Studio running on the same computer",
+    "evidence": "local models (Ollama, LM Studio or other OpenAI-compatible servers)",
+    "field": "model_backend",
+    "sha256": "49b1772747544cae9a887d3144a01a73537f2034af90486da9181ae619284e89",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-goose": {
+    "client": true,
+    "device": true,
+    "setup": "Goose CLI or Desktop with built-in llama.cpp, or Ollama or LM Studio on the same computer",
+    "evidence": "Local: built-in llama.cpp inference, or local servers such as Ollama, LM Studio and Docker Model Runner",
+    "field": "model_backend",
+    "sha256": "059c5b22fafbda8f6bbfb121023ec6dd99c5bae56ab45b57fc6b757fe3a901a0",
+    "education": false,
+    "interfaces": [
+      "cli",
+      "desktop"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "cli",
+      "desktop"
+    ]
+  },
+  "rca-cursor": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "inference, planning and the agent loop run in the vendor's cloud",
+    "field": "deployment",
+    "sha256": "151ad10624b6e86c9e71add80b93bad598ba70a8430918142a4e8acb9f6e4348",
+    "education": false,
+    "client_interfaces": [
+      "ide",
+      "desktop"
+    ]
+  },
+  "rca-github-copilot": {
+    "client": true,
+    "device": true,
+    "setup": "Copilot CLI with a BYOK provider pointing to a local server (Ollama, Foundry Local or llama-server)",
+    "evidence": "supports OpenAI-compatible endpoints (incl. Ollama, vLLM, Foundry Local), Azure OpenAI, Anthropic and llama-server local models",
+    "field": "model_backend",
+    "sha256": "e4d7cfb6d1da1f24200ffacb899b2391be41bffa746fed909a80220282a10054",
+    "education": true,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli",
+      "ide",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ],
+    "client_names": [
+      "Copilot CLI"
+    ]
+  },
+  "rca-windsurf": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "Cloud-based even when the client runs locally",
+    "field": "notes",
+    "sha256": "eb6c7e3b01a42ee323861c761209a24821ce145f38c78344d232a7b276dfd783",
+    "education": false,
+    "client_interfaces": [
+      "ide",
+      "desktop"
+    ]
+  },
+  "rca-google-antigravity": {
+    "client": true,
+    "device": true,
+    "setup": "Antigravity SDK only, with an on-device LiteRT checkpoint, or a local OpenAI-compatible server at localhost",
+    "evidence": "Only the SDK documents local models (Gemma 4 via LiteRT with GPU/NPU/CPU and preview NVIDIA TensorRT-RTX, or Ollama/LM Studio/vLLM endpoints); the CLI custom endpoint is not documented as local or offline.",
+    "field": "model_backend",
+    "sha256": "8ee658713226c83dc0464ef5f848e63576a9764f49a083a7da6671d19965ef64",
+    "education": false,
+    "interfaces": [
+      "sdk"
+    ],
+    "client_interfaces": [
+      "sdk",
+      "ide"
+    ],
+    "controlled_interfaces": [
+      "sdk"
+    ]
+  },
+  "rca-jetbrains-junie": {
+    "client": true,
+    "device": true,
+    "setup": "Junie CLI only, with Ollama, LM Studio or the Junie Local engine",
+    "evidence": "local-capable (Junie CLI only: Ollama, LM Studio, LiteLLM/custom endpoints, Junie Local engine)",
+    "field": "deployment",
+    "sha256": "e3119ac5cab052f775a7454fd772777a34f8cd4cb07ada3b160f09ae7d77b39f",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-cline": {
+    "client": true,
+    "device": true,
+    "setup": "Cline (VS Code, Desktop or cline local) with local Ollama, LM Studio or Atomic Chat",
+    "evidence": "documented local Ollama, LM Studio and Atomic Chat endpoints (with built-in hardware-checked Local Models setup in VS Code v4.1.29+, Desktop v0.0.52 and CLI `cline local`)",
+    "field": "model_backend",
+    "sha256": "9ccefc60b7a7442fd0cd2786c1d3847c80fc1fa7e374fbeb77f90e761ed4e16f",
+    "education": false,
+    "interfaces": [
+      "cli",
+      "ide",
+      "desktop"
+    ],
+    "contexts": [
+      "vscode",
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli",
+      "ide",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "cli",
+      "ide",
+      "desktop"
+    ]
+  },
+  "rca-tabnine": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "private installation in the customer's own VPC (AWS/GCP/Azure) or on-premises, optionally fully air-gapped",
+    "field": "deployment",
+    "sha256": "9ee007ee7f2524c40c4735578511a1df38f538a1d2604fff0dfdc8d2af8e0fc6",
+    "education": false,
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "ide"
+    ],
+    "controlled_interfaces": [
+      "ide"
+    ]
+  },
+  "rca-devin": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "devin --cloud` in the Devin CLI",
+    "field": "notes",
+    "sha256": "fd2bbcd55b227623b1d961f8c6cd2e4fc3d0fafb9453194179b7c03c5e9dbc4d",
+    "education": false,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-replit-agent": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "no local inference for Agent itself is documented",
+    "field": "deployment",
+    "sha256": "48da8075c171ddd78c175bdb4353dfe22535a45508c267748b45e6fbafdfe65c",
+    "education": true,
+    "client_interfaces": [
+      "desktop"
+    ]
+  },
+  "rca-openhands": {
+    "client": true,
+    "device": true,
+    "setup": "Agent Canvas run locally (npx, Docker or desktop app) with LM Studio or Ollama as the model server",
+    "evidence": "documented local model servers (LM Studio, Ollama, vLLM, SGLang, Atomic Chat)",
+    "field": "model_backend",
+    "sha256": "c033dfceaaa50866f5bb5f82a4d0487c771e9ded1c38888413ecb13edbf0ea2d",
+    "education": false,
+    "interfaces": [
+      "web",
+      "desktop"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "web",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "web",
+      "desktop"
+    ]
+  },
+  "rca-jupyter-ai": {
+    "client": true,
+    "device": true,
+    "setup": "JupyterLab with Jupyternaut or %%ai magics pointed at local Ollama (127.0.0.1:11434)",
+    "evidence": "the docs describe a local Ollama route (default 127.0.0.1:11434)",
+    "field": "model_backend",
+    "sha256": "38841bedaf0845f2066ea6b0f0d4006ae8780de1d77a52a6d1653107a7b3f73e",
+    "education": false,
+    "interfaces": [
+      "notebook"
+    ],
+    "contexts": [
+      "jupyter-notebook",
+      "managed-server",
+      "hosted-notebook"
+    ],
+    "client_interfaces": [
+      "notebook"
+    ],
+    "controlled_interfaces": [
+      "notebook"
+    ]
+  },
+  "rca-julius-ai": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "cloud",
+    "field": "deployment",
+    "sha256": "d6098b9b42eb5924557b1483a2c6c4abca4793b6ac886a89b0f0f5ef67d15453",
+    "education": false
+  },
+  "rca-hex-magic": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "cloud (Hex-operated on AWS",
+    "field": "deployment",
+    "sha256": "8c872d2a61a7371c7032b28154872d48d044b0e31a7a6b85a01c293c6b5fb0aa",
+    "education": true
+  },
+  "rca-kiro": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "No local or customer-hosted model endpoint is documented.",
+    "field": "model_backend",
+    "sha256": "f3a7c4ddd5bb84140970fa38572e4632e82bdfc9c768802c34d94a13575904a2",
+    "education": true,
+    "client_interfaces": [
+      "ide"
+    ]
+  },
+  "rca-zed": {
+    "client": true,
+    "device": true,
+    "setup": "Zed editor with llama.cpp, Ollama or LM Studio as the model provider",
+    "evidence": "Local/private coding with Ollama, llama.cpp or LM Studio (data stays on machine only when every AI path is local)",
+    "field": "use_cases.2",
+    "sha256": "7372c0a4e5fa1285e1837e4927e8a36c16988958d3f1c80f89040f2806744dae",
+    "education": true,
+    "interfaces": [
+      "ide"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "ide"
+    ],
+    "controlled_interfaces": [
+      "ide"
+    ]
+  },
+  "rca-amp": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "Amp sends all model requests from its own servers, so endpoints must be reachable from Amp.",
+    "field": "model_backend",
+    "sha256": "8d11ddd14e8e04b09684c7ac724f6dfd9e3435a4ee45915679a889230b44a67c",
+    "education": true,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-opencode": {
+    "client": true,
+    "device": true,
+    "setup": "OpenCode with a local Ollama, LM Studio or llama.cpp runtime",
+    "evidence": "local Ollama, LM Studio, llama.cpp, vLLM and other OpenAI-compatible endpoints (V2 auto-discovers Ollama, LM Studio and vLLM)",
+    "field": "model_backend",
+    "sha256": "f9f84ffe49797bf976ae16388d20ada2c5deac8f257f7c577a811c624dec9388",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-crush": {
+    "client": true,
+    "device": true,
+    "setup": "Crush CLI with local Ollama, llama.cpp, LM Studio or oMLX models",
+    "evidence": "local models via Ollama, llama.cpp, LM Studio, oMLX or LiteLLM",
+    "field": "model_backend",
+    "sha256": "0989fffa91e4f998a790163762cdacccdb1fa70f92fc327e454c71df95fd7060",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-mistral-vibe": {
+    "client": true,
+    "device": true,
+    "setup": "Vibe CLI with a local OpenAI-compatible provider (llama.cpp, LM Studio or Ollama) set in config.toml",
+    "evidence": "Define the local OpenAI-compatible provider and model explicitly in config.toml (vLLM, llama.cpp, LM Studio or Ollama on hardware you control)",
+    "field": "special_route.required_controls.1",
+    "sha256": "09407602d3503ba5cd1cd9bcfd4e3f44e480247df75dbeb1018012ac82861735",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-kiro-cli": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "No local or bring-your-own model option is documented.",
+    "field": "model_backend",
+    "sha256": "595a7ec26f7c6d5e69d54e4023c567708c1b97ad13c1673400f9f6548d1e62dc",
+    "education": true,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-warp": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "Orchestration, run records and Warp Agent model requests still go through Warp's cloud.",
+    "field": "deployment",
+    "sha256": "8c97550f765194e83659a04829a09ff4caa4952556764ff8a8f4c3e48406b1e8",
+    "education": false,
+    "client_interfaces": [
+      "cli",
+      "desktop"
+    ]
+  },
+  "rca-augment-code": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "No local or customer-hosted model endpoint documented",
+    "field": "model_backend",
+    "sha256": "8945b526565f4f8e444ec1a432f38119063bbec5e8934ba31923a635a9e35d4f",
+    "education": false,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-mini-swe-agent": {
+    "client": true,
+    "device": true,
+    "setup": "mini-SWE-agent with a LiteLLM model served by Ollama on the same host",
+    "evidence": "Local inference endpoint on the same host or on institution-owned hardware inside the institutional network (e.g. Ollama or vLLM)",
+    "field": "special_route.required_controls.0",
+    "sha256": "e40bc0c291a9c647eeeaa1bf83693de0043128d7ed5d28c1e4199f399df1eee3",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-gptme": {
+    "client": true,
+    "device": true,
+    "setup": "gptme CLI with a local/ provider served by Ollama or LM Studio on the same host",
+    "evidence": "endpoint served by Ollama, LM Studio or vLLM on the same host",
+    "field": "special_route.required_controls.0",
+    "sha256": "8ef1134ce11042a2dfdb4b2bba93f298aa9df3faff97299cfdc06b5666955df0",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-open-interpreter": {
+    "client": true,
+    "device": true,
+    "setup": "Interpreter Code CLI with --oss and local Ollama or LM Studio",
+    "evidence": "local Ollama/LM Studio (plus a built-in local model engine in the Linux .deb desktop build as of v0.2.283)",
+    "field": "model_backend",
+    "sha256": "dcf0d84a677ea9b2653ad1b92a0ba14660112969a1c24a39a897f7f177861db3",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-kilo-code": {
+    "client": true,
+    "device": true,
+    "setup": "Kilo Code in the editor or CLI with local Ollama or LM Studio, or Kilo Desktop with its own local model server (GGUF)",
+    "evidence": "local Ollama, LM Studio, Atomic Chat or Anaconda Desktop model servers, and Kilo Desktop's own local model server (GGUF models",
+    "field": "model_backend",
+    "sha256": "a79a3e19df05ce19248916886ada951c563e7018a4caac0a0590417c345df807",
+    "education": false,
+    "interfaces": [
+      "ide",
+      "desktop",
+      "cli"
+    ],
+    "contexts": [
+      "vscode",
+      "jetbrains"
+    ],
+    "client_interfaces": [
+      "ide",
+      "desktop",
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "ide",
+      "desktop",
+      "cli"
+    ]
+  },
+  "rca-google-colab-data-science-agent": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "cloud",
+    "field": "deployment",
+    "sha256": "a8db931baf4110acde87fdfd5dd7e5f39bcf513c2ba0c64cfee6de4062834dbf",
+    "education": false
+  },
+  "rca-deepnote": {
+    "client": true,
+    "device": true,
+    "setup": "Open-source Deepnote CLI agent block only, with DEEPNOTE_AGENT_BASE_URL set to a localhost Ollama",
+    "evidence": "a separate openai-compatible provider (OpenRouter, Ollama and LiteLLM documented, via DEEPNOTE_AGENT_BASE_URL; a localhost Ollama example is documented)",
+    "field": "model_backend",
+    "sha256": "e51923279b08ca00c33bc0da5df479ef15b9303d2ac5a32f2556fc21a1862779",
+    "education": true,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "hosted-notebook",
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli",
+      "notebook"
+    ]
+  },
+  "rca-databricks-genie-code": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "runs in a local terminal, but its models are Databricks-provided cloud models",
+    "field": "deployment",
+    "sha256": "0ee63162e0ae71130504915659f3e2a5bf765361ba23378baac2831b6b5dfaf5",
+    "education": false,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-posit-ai-posit-assistant": {
+    "client": true,
+    "device": true,
+    "setup": "Posit Assistant in RStudio, Positron or the pa terminal with local Ollama or LM Studio. Posit AI Pass is hosted.",
+    "evidence": "local-capable with Ollama/LM Studio",
+    "field": "deployment",
+    "sha256": "3d6913b666a588d5c5f096362f8311d63d8738c582114a5d7234e50dc4e7a855",
+    "education": false,
+    "interfaces": [
+      "ide",
+      "cli"
+    ],
+    "contexts": [
+      "rstudio",
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "ide",
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "ide",
+      "cli"
+    ],
+    "hosted_names": [
+      "Posit AI Pass"
+    ]
+  },
+  "rca-marimo": {
+    "client": true,
+    "device": true,
+    "setup": "marimo editor run locally with Ollama or LM Studio as the configured provider",
+    "evidence": "local Ollama or LM Studio, or any OpenAI-compatible endpoint",
+    "field": "model_backend",
+    "sha256": "30421a604aba9ec4883ea115c8388cd11f8908d1351c4b6abb5ba5de509e900a",
+    "education": false,
+    "interfaces": [
+      "notebook"
+    ],
+    "contexts": [
+      "managed-server",
+      "hosted-notebook"
+    ],
+    "client_interfaces": [
+      "notebook"
+    ],
+    "controlled_interfaces": [
+      "notebook"
+    ]
+  },
+  "rca-runcell": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "no BYO-key or custom/local endpoint option is documented",
+    "field": "model_backend",
+    "sha256": "71cc0b0227a72b0bc8c550080ea2989c03e69138f3af28ebd250981a707eeefd",
+    "education": false,
+    "client_interfaces": [
+      "notebook"
+    ]
+  },
+  "rca-jetbrains-datalore": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "Bring Your Own Key (OpenAI, Anthropic, Azure OpenAI, or any OpenAI-compatible API, including a self-hosted LLM)",
+    "field": "model_backend",
+    "sha256": "0c26131ddc61d61cfc1db6c6b7783297f96a1f7799d8c50d64a15112df02decd",
+    "education": false,
+    "contexts": [
+      "hosted-notebook",
+      "managed-server"
+    ],
+    "controlled_interfaces": [
+      "notebook"
+    ]
+  },
+  "rca-chatgpt-advanced-data-analysis": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "cloud",
+    "field": "deployment",
+    "sha256": "54b0528c5c4a4e1f2b0bab34c4f9d7f3a18c960aa579da1eb140f9499854c777",
+    "education": true
+  },
+  "rca-ollama": {
+    "client": true,
+    "device": true,
+    "setup": "Ollama on the same computer serving a pulled open-weight model (no :cloud model)",
+    "evidence": "Open-weight models run locally or on optional Ollama Cloud",
+    "field": "model_backend",
+    "sha256": "1dc745568cd8930180a642cd6d2a57e3c1a6a73a4ca4be80db8d9b3582bcb94a",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-grok-build": {
+    "client": true,
+    "device": true,
+    "setup": "Legacy grok CLI 1.x with Ollama on localhost. Verify 2.x support and network requirements separately.",
+    "evidence": "can point to local or institutional servers; the legacy 1.x guide documents Ollama at localhost",
+    "field": "model_backend",
+    "sha256": "882c0623af9be423fb19d5d8b220197182b389fa8466745eabaa42069f43d263",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-muse-code": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "no supported local or on-premises inference",
+    "field": "deployment",
+    "sha256": "2021c497b765a846ba77ef5fc1ea5327231fb31087b02475398c93c3b6ff8542",
+    "education": false,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-ante": {
+    "client": true,
+    "device": true,
+    "setup": "Ante with its managed llama.cpp engine and a local GGUF model",
+    "evidence": "Managed local llama.cpp/GGUF inference",
+    "field": "model_backend",
+    "sha256": "b620c25dee3c0a43e39188ea35a60de52a1895c38a26f060da0b12d41b494267",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-nanocoder": {
+    "client": true,
+    "device": true,
+    "setup": "Nanocoder CLI with a local runtime such as Ollama, llama.cpp, LM Studio or MLX Server",
+    "evidence": "nine documented local runtimes (Ollama, llama.cpp, LM Studio, vLLM, LocalAI, MLX Server, Rapid-MLX, llama-swap, Atomic Chat)",
+    "field": "model_backend",
+    "sha256": "cbc0cb1daabdeeef6343bc690bc9d1127e309547d2cb8ddc3945646bdc98b188",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-qwen-code": {
+    "client": true,
+    "device": true,
+    "setup": "Qwen Code CLI with a local OpenAI-compatible server (Ollama or LM Studio)",
+    "evidence": "local OpenAI-compatible servers (Ollama, vLLM, LM Studio)",
+    "field": "model_backend",
+    "sha256": "7c84efc2f7c1281de05c76d52e2de0c395ec95a1b1b9c36d3b3baca768160355",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli",
+      "ide",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-factory": {
+    "client": true,
+    "device": true,
+    "setup": "Droid CLI with bring-your-own inference set to a local Ollama or LM Studio server",
+    "evidence": "OpenAI-compatible gateways and local servers such as Ollama or LM Studio",
+    "field": "model_backend",
+    "sha256": "1bf690bebbda36994444b73fa0c1f7c6f5389847b01e00af76b10e70d510306a",
+    "education": true,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-roomote": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "one-command Docker Compose install on an own Linux server or VM",
+    "field": "deployment",
+    "sha256": "dc8a86acbe9b1c4d4021a5280cf1b3d9a8b01d10c8f0e8a0045f2d3b23abbc82",
+    "education": false,
+    "contexts": [
+      "managed-server"
+    ],
+    "controlled_interfaces": []
+  },
+  "rca-gitlab-duo-agent-platform": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "a self-hosted AI Gateway with customer-served models (e.g. vLLM) or customer cloud endpoints (Bedrock, Azure OpenAI)",
+    "field": "model_backend",
+    "sha256": "6decbc8e54ff910ae849fae2af1f9945dc02406293b28a7d640a62aad270f34a",
+    "education": false,
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [],
+    "controlled_interfaces": []
+  },
+  "rca-clusy": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "No local or self-hosted model route is documented.",
+    "field": "model_backend",
+    "sha256": "742f6cdef80fb671715dedc5cb345bb1bc6e813d165d46068d2ed8a86f9db0a9",
+    "education": false
+  },
+  "rca-ada-automated-data-analyst": {
+    "client": true,
+    "device": true,
+    "setup": "ada chat from the main branch (unreleased 0.8.0) with Ollama at localhost:11434",
+    "evidence": "On main (unreleased 0.8.0) `ada chat` talks to any OpenAI-compatible chat server: Ollama at OLLAMA_HOST or localhost:11434 by default",
+    "field": "model_backend",
+    "sha256": "28f562eb0861136598fc5b55dd466d2c0f4f71f9a23714e2cd18519fe3224c1a",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-microsoft-365-copilot-analyst": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "cloud (Microsoft 365 tenant service boundary)",
+    "field": "deployment",
+    "sha256": "b6a090e4d52e8b6bad61fd41bdc68ac5eccc94425dea7a2596e15eb408d4cdce",
+    "education": false
+  },
+  "rca-zerve": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "the technical docs name no validated self-hosted model and list no Zerve-operated model",
+    "field": "model_backend",
+    "sha256": "1d384f9214df538284b8b2f88cb53f880ab049fc55ae4aacb9f276ffd541db53",
+    "education": false,
+    "contexts": [
+      "hosted-notebook",
+      "managed-server"
+    ],
+    "controlled_interfaces": [
+      "notebook"
+    ]
+  },
+  "rca-lm-studio-bionic": {
+    "client": true,
+    "device": true,
+    "setup": "Use the Bionic desktop app with a downloaded model running in LM Studio.",
+    "evidence": "run inference on-device with local/Apple Foundation models",
+    "field": "deployment",
+    "sha256": "bbcab4a07edb775afb868b6a63506d7b0c9407f3a9187895a0e2303c7f94a42c",
+    "education": false,
+    "interfaces": [
+      "desktop"
+    ],
+    "client_interfaces": [
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "desktop"
+    ]
+  },
+  "rca-juggler": {
+    "client": true,
+    "device": true,
+    "setup": "Juggler desktop app with a local Ollama, llama.cpp, LM Studio or LocalAI runtime",
+    "evidence": "local: Ollama, llama.cpp, LM Studio, LocalAI",
+    "field": "model_backend",
+    "sha256": "cefa4b4fefc49d2f8644865a60f39b67305f08ce211171513cbdc87c09800ab7",
+    "education": false,
+    "interfaces": [
+      "desktop"
+    ],
+    "client_interfaces": [
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "desktop"
+    ]
+  },
+  "rca-opensquilla": {
+    "client": true,
+    "device": true,
+    "setup": "OpenSquilla desktop app or CLI with local Ollama or LM Studio as the model connection",
+    "evidence": "local Ollama/vLLM/LM Studio/OVMS and custom OpenAI- or Anthropic-compatible endpoints",
+    "field": "model_backend",
+    "sha256": "55111cf20253b001b01d66b1a53733f013a600d726af11f6a968e66f56c2e772",
+    "education": false,
+    "interfaces": [
+      "cli",
+      "desktop"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "cli",
+      "desktop"
+    ]
+  },
+  "rca-pi": {
+    "client": true,
+    "device": true,
+    "setup": "Pi CLI with the built-in llama.cpp router (/login llama.cpp), Ollama or LM Studio",
+    "evidence": "local inference through the built-in llama.cpp router integration, or Ollama, LM Studio, vLLM, SGLang and other compatible endpoints configured in models.json",
+    "field": "model_backend",
+    "sha256": "966bf7c0ac6ae475802859828440006d233ea5ce9f63702fcd566e4f3ce68612",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-zencoder": {
+    "client": true,
+    "device": true,
+    "setup": "Zencoder IDE plugin with a custom settings.json endpoint pointing to local Ollama",
+    "evidence": "custom settings.json endpoints (OpenAI-compatible, OpenAI, Anthropic or Gemini APIs), including documented local Ollama/vLLM",
+    "field": "model_backend",
+    "sha256": "c0cc7a186c61747b9c3fe373ef03b4134cfbe38a7edda22e6391e18707ff438d",
+    "education": false,
+    "interfaces": [
+      "ide"
+    ],
+    "contexts": [
+      "vscode",
+      "jetbrains",
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "ide",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "ide"
+    ]
+  },
+  "rca-poolside": {
+    "client": true,
+    "device": true,
+    "setup": "pool CLI connected to a Laguna model served by Ollama on the same computer",
+    "evidence": "local agentic coding with an open-weight Laguna model served by Ollama on a laptop or workstation",
+    "field": "use_cases.0",
+    "sha256": "697b07170a76aeca6a72d841fabd15ed3538515812ef40af55754b16e9edab3a",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-snowflake-coco": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "All model inference is remote",
+    "field": "deployment",
+    "sha256": "52dfaf5caba0209d662c3a9538f8da624c9513ed15f0390235db85cfaab94536",
+    "education": false,
+    "client_interfaces": [
+      "cli",
+      "desktop"
+    ]
+  },
+  "rca-notebook-intelligence": {
+    "client": true,
+    "device": true,
+    "setup": "JupyterLab extension in default mode with the Ollama provider running locally",
+    "evidence": "Ollama, local or on a host set through OLLAMA_HOST at server launch",
+    "field": "model_backend",
+    "sha256": "65b0e8fe63a40cc027bc3b548a09f0af2a1acd2b5c1f86bccd8f1546e4241673",
+    "education": false,
+    "interfaces": [
+      "notebook"
+    ],
+    "contexts": [
+      "jupyter-notebook",
+      "hosted-notebook",
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "notebook"
+    ],
+    "controlled_interfaces": [
+      "notebook"
+    ]
+  },
+  "rca-mljar-studio": {
+    "client": true,
+    "device": true,
+    "setup": "MLJAR Studio 2.2.0+ with the Studio Private licence and a local Ollama, LM Studio or Jan server",
+    "evidence": "with the Studio Private perpetual licence: OpenAI, OpenRouter, or local/self-managed servers (Ollama, LM Studio, Jan, vLLM, llama.cpp, custom OpenAI-compatible)",
+    "field": "model_backend",
+    "sha256": "b3f1651ccfc5a3713882f1e4b1fc86bd14cb2743b034590fb2bb97fd6edefbc1",
+    "education": false,
+    "interfaces": [
+      "desktop",
+      "notebook"
+    ],
+    "contexts": [
+      "hosted-notebook",
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "desktop",
+      "notebook"
+    ],
+    "controlled_interfaces": [
+      "desktop",
+      "notebook"
+    ]
+  },
+  "rca-jasp": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "a Custom Provider URL, which can be a local or institution-operated server",
+    "field": "deployment",
+    "sha256": "baacd23c7a2897d7c0977f61f3978d9eaaf74adb4b6ed82311ef18c22e4d1e1c",
+    "education": false,
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "desktop"
+    ]
+  },
+  "rca-ibm-bob": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "Self-hosted: exactly one customer-provided core model through the Model Gateway",
+    "field": "model_backend",
+    "sha256": "b4779b4869111815e7f165f95d04d647ab4d9fb5a743edb45b92e623af53d504",
+    "education": false,
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "ide"
+    ],
+    "controlled_interfaces": [
+      "ide"
+    ]
+  },
+  "rca-coder-agents": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "self-hosted only: agent loop in the customer's Coder control plane (servers, Kubernetes or Docker)",
+    "field": "deployment",
+    "sha256": "9b304f279cdc4d835bcac17f34119959122bba8c9c2d5d32b887f4732daa4042",
+    "education": false,
+    "contexts": [
+      "managed-server"
+    ],
+    "controlled_interfaces": []
+  },
+  "rca-kimi-code-cli": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "OpenAI Chat Completions-compatible (base_url override, usable for institution-hosted servers)",
+    "field": "model_backend",
+    "sha256": "f1a8a960d2f69e60868dec1d41e760161c86454d98f183043dd90c9856a69959",
+    "education": false,
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-deep-agents-code": {
+    "client": true,
+    "device": true,
+    "setup": "dcode CLI with the Ollama provider and base_url pinned to localhost",
+    "evidence": "inference via the chosen provider, including local Ollama",
+    "field": "deployment",
+    "sha256": "b0c7d82315e4ce44f1f318e25d90ed044dfc8d43af69d37427cff74ddba84150",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-oh-my-pi": {
+    "client": true,
+    "device": true,
+    "setup": "omp CLI with a local Ollama, LM Studio or llama.cpp provider",
+    "evidence": "documented local servers (Ollama, LM Studio, llama.cpp, vLLM) plus custom OpenAI-compatible providers and Apple's on-device Foundation Models",
+    "field": "model_backend",
+    "sha256": "f4697de354e3021fc2bbdc9b72c6bfbe717e51ef66e5df5f0a0e8f2044f68622",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-deepseek-harness": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "including company gateways and self-hosted servers",
+    "field": "model_backend",
+    "sha256": "609f6891648f210cdfc89605df6ee45291f67fb547c0c4ac2ee9b10ac8e6efc0",
+    "education": false,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-data-formulator": {
+    "client": true,
+    "device": true,
+    "setup": "Data Formulator run locally (uvx or pip) with its Ollama entry at localhost:11434",
+    "evidence": "Ollama (default base http://localhost:11434)",
+    "field": "model_backend",
+    "sha256": "003ca38541c0390f2fbae1da301e02eab7cc167afd8dc1bb765d99ddb607331d",
+    "education": false,
+    "interfaces": [
+      "web"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "web"
+    ],
+    "controlled_interfaces": [
+      "web"
+    ]
+  },
+  "rca-amazon-sagemaker-data-agent": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "inference on Amazon Bedrock",
+    "field": "deployment",
+    "sha256": "61f95559beec17518595faea3986987e1c3c08b31cb9ef9bab7f9e0190ad899e",
+    "education": false
+  },
+  "rca-open-webui": {
+    "client": true,
+    "device": true,
+    "setup": "Open WebUI Desktop with llama.cpp local models, or Open WebUI with Ollama at localhost:11434",
+    "evidence": "Open WebUI Desktop 0.1.x (separate AGPL-3.0 app) runs it on one computer with optional llama.cpp local models",
+    "field": "deployment",
+    "sha256": "f8131f7d783f0e7dac44a50858c7139e12d846c934cd75c32513f1ec9d3145c9",
+    "education": false,
+    "interfaces": [
+      "desktop",
+      "web"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "desktop",
+      "web"
+    ],
+    "controlled_interfaces": [
+      "desktop",
+      "web"
+    ]
+  },
+  "rca-codewhale": {
+    "client": true,
+    "device": true,
+    "setup": "Codewhale CLI with the keyless ollama provider at localhost:11434",
+    "evidence": "Local runtimes ollama (localhost:11434), vllm, sglang and DS4 are keyless by default",
+    "field": "model_backend",
+    "sha256": "b12ae8de6017a27f5cea45878e2d7298a2d25fe09c96e2864d6427702b3e9a41",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-matlab-copilot": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "Inference is always in the cloud",
+    "field": "deployment",
+    "sha256": "a64ecf4f35b9fcaea499c757bbf1ed6c48108a3bc040598fa757d7801fb73ef4",
+    "education": true,
+    "client_interfaces": [
+      "ide",
+      "desktop"
+    ]
+  },
+  "rca-knime-k-ai": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "No local or self-hosted backend is documented for K-AI.",
+    "field": "model_backend",
+    "sha256": "cd110897e2d533c53a1845186b071469b1d48096478a3363f94d943552347b18",
+    "education": false,
+    "client_interfaces": [
+      "desktop"
+    ]
+  },
+  "rca-claude-for-excel": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "No documented local-model route.",
+    "field": "model_backend",
+    "sha256": "562e47f59965e7bb970e096246904a40c500eda5a462d710a2337d58b3d60b09",
+    "education": false
+  },
+  "rca-freebuff": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "The loopback allowance and the account-level keys are not described on freebuff.com, in llms.txt or in the npm README.",
+    "field": "model_backend",
+    "sha256": "041b5dbd7954b976ac60a0da3d3d2315c5219a8f369e5d478bb6d58d21e73c07",
+    "education": false,
+    "client_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-librechat": {
+    "client": true,
+    "device": false,
+    "setup": "",
+    "evidence": "custom OpenAI-compatible endpoints, including Ollama and other local or institution-run servers",
+    "field": "model_backend",
+    "sha256": "22bceb7cde7df6700e4f6baa791385f26fce7ed96ff12fe1941826436e47e53b",
+    "education": false,
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [],
+    "controlled_interfaces": []
+  },
+  "rca-sas-viya-copilot": {
+    "client": false,
+    "device": false,
+    "setup": "",
+    "evidence": "every Copilot request goes from the Viya environment to the SAS-operated SAS Viya Copilot cloud service",
+    "field": "deployment",
+    "sha256": "e130aaaa1868fe74ed816b25bef4465583cf52e9cb9a3b04193db82b56546de8",
+    "education": false
+  },
+  "rca-minimax-code": {
+    "client": true,
+    "device": true,
+    "setup": "MiniMax Code CLI with a BYOK custom provider at a localhost server (docs example localhost:8080/v1)",
+    "evidence": "including self-hosted or local servers (docs example: http://localhost:8080/v1)",
+    "field": "model_backend",
+    "sha256": "88326bf6a4e769c72ecad94379e375951254c042bd1a3ef2bb86251ec18273ec",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-zoo-code": {
+    "client": true,
+    "device": true,
+    "setup": "Zoo Code IDE extension with local Ollama or LM Studio",
+    "evidence": "local Ollama, LM Studio, OpenAI-compatible endpoints",
+    "field": "model_backend",
+    "sha256": "aff891544e8b570f20f2aa81757a7ad24615a9aa5794196e613f1990eb6377ba",
+    "education": false,
+    "interfaces": [
+      "ide"
+    ],
+    "contexts": [
+      "vscode",
+      "jetbrains",
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "ide"
+    ],
+    "controlled_interfaces": [
+      "ide"
+    ]
+  },
+  "rca-freehand": {
+    "client": true,
+    "device": true,
+    "setup": "freehand CLI with --provider openai-chat --api-base pointing to a local Ollama server",
+    "evidence": "`--provider openai-chat --api-base <local-url>`, e.g., self-hosted vLLM or Ollama in local-only mode",
+    "field": "special_route.required_controls.1",
+    "sha256": "a587046d1621c2782715b899f9d57ba5bca4917ba45b89c8d20111c43c8e4fef",
+    "education": false,
+    "interfaces": [
+      "cli"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "cli"
+    ],
+    "controlled_interfaces": [
+      "cli"
+    ]
+  },
+  "rca-eclipse-theia-ide": {
+    "client": true,
+    "device": true,
+    "setup": "Theia IDE desktop with Theia AI enabled and Ollama as the configured provider",
+    "evidence": "Local-only AI coding assistance via Theia Coder and Architect agents with Ollama or institutional vLLM",
+    "field": "use_cases.1",
+    "sha256": "16c92a1d95d021ba4d60876f02e847ce0f63f419dddbbed4fd8a82ce143da596",
+    "education": false,
+    "interfaces": [
+      "ide",
+      "desktop"
+    ],
+    "contexts": [
+      "managed-server"
+    ],
+    "client_interfaces": [
+      "ide",
+      "desktop"
+    ],
+    "controlled_interfaces": [
+      "ide",
+      "desktop"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+date	record_id	field	original_url	automated_result	chrome	final_public_url	visible_section_or_error	decision
+2026-12-30	rca-juggler	sources[22]	https://api.github.com/repos/juggler-ai/juggler	restricted 403	HTTP 403	https://api.github.com/repos/juggler-ai/juggler	GitHub API rate limit	The same URL responded via the official GitHub client. Keep the original URL.
+2026-12-30	rca-open-webui	sources[41]	https://api.github.com/repos/open-webui/open-webui/security-advisories?per_page=100	restricted 403	HTTP 403	https://api.github.com/repos/open-webui/open-webui/security-advisories	GitHub API rate limit	The same URL responded via the official GitHub client. Keep the original URL.

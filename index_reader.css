@@ -322,7 +322,10 @@ footer nav a { padding-block: 4px }
   tr.row > td[data-label]::before { display: block; width: auto }
 }
 @media (max-height: 470px) { .resultbar { position:static } }
+#relatedSearch { margin: 4px 0 8px; color: var(--muted); font-size: .97rem; overflow-wrap: anywhere }
+#relatedSearch .inline { margin-left: .4rem; min-height: 34px; text-decoration: underline; text-underline-offset: .18em }
 @media print {
+  #searchMode { display: none }
   .controls,.pathnav,#back,.skip,.related .inline,.tablewrap .exp { display: none }
   body { background: #fff }
   .wrap { padding: 0 }

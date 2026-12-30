@@ -2,14 +2,25 @@
 
 All notable public changes to this resource are documented here.
 
-## Unreleased
+## 2.6.0 — 2026-12-30
+
+- Reviewed all 80 baseline tools. After one removal and three additions, all 82 active tools carry the 30 December 2026 verification date. The [browser follow-up](evidence/browser-2026-12-30/README.md) covers Julius AI, MATLAB Copilot and Snowflake CoCo. All retained tools kept their previous special-category ratings.
+- Removed Tabby (`rca-tabby`): `TabbyML/tabby` was officially archived read-only by its owner on 9 December 2026 with no commits since 30 June 2026 and HTTP 404 pricing/privacy/terms pages. Its full prior record and archival evidence are preserved in `evidence/reverify-2026-12-30/decisions.json` (`removed_records`).
+- Added 3 tools, all documenting configurable local-only special-category routes on institution-controlled infrastructure (`54` configurable, `28` not appropriate, `0` ready): Zoo Code (`rca-zoo-code`, Apache-2.0 open-core IDE extension continuing archived Roo Code), Freehand (`rca-freehand`, MIT zero-telemetry Microsoft Research CLI with explicit no-sandbox/no-approval residual risks), and Eclipse Theia IDE (`rca-eclipse-theia-ide`, MIT/EPL-2.0 open-source telemetry-free IDE filling the open-source IDE gap).
+- A second review of 50 coding tools corrected 14 records and clarified 22. Fourteen needed no edits. See the [change list and sources](evidence/corrections-2026-12-30/README.md). All suitability ratings stayed the same.
+- Cline’s consumer service closure is distinct from enterprise transitions and continued use of the open-source clients. Retention for Anthropic models depends on the product, agreement and exceptions. The tool records describe the applicable conditions separately.
+- Updated coverage of spreadsheet assistants, OpenHands Cloud terms, Antigravity plans, Freebuff data use, MLJAR Studio, Open WebUI, IBM Bob, Kilo Code and DeepSeek Harness. Aider and Poolside remain under review for maintenance activity.
+- Removed dead vendor URLs (`trust.augmentcode.com` NXDOMAIN, `junie-plugin-models.html` 404, `docs.knime.com/work/genai-gateway/k-ai-setup` 404, Poolside OpenRouter 404, Kimi `region-resolver.ts` 404), cleared the two resolved historical source warnings in `reader_links.json`, and removed `rca-mistral-vibe` from `education_plans.json` after Mistral discontinued its Pro Education student tier in December 2026.
+- Reader search & governance updates (carrying forward the post-2.5.1 standalone reader, offline task search, and `llms.txt` additions): deduplicated `analyses` in `search_terms.json`, added model-qualified `"self hosted model"` / `"on premises model"` to `controlled` and plural `"run llms locally"` / `"runs llms locally"` to `inference` alongside `(?:models?|llms?)` in `task_search.js`, and added an explicit CC BY-SA 4.0 carve-out for the adapted EDAM/Navigator search vocabulary in `LICENSE-CONTENT.md`.
+- Recorded method, verdicts, holds (`DreamCoder` kept for one final watch; `Cosine`, `TRAE`, and `twinny` dropped), and coverage limits in `evidence/LIVE_AUDIT_2026-12-30.md` and `evidence/reverify-2026-12-30/`.
+
+### Included from Unreleased (post-2.5.1 reader and metadata improvements)
 
 - Preserve data class and search when using shortcuts. Explain excluded names, distinguish keyword matches and add stable record links.
-- Distinguish the application, the location of inference and the institutional boundary. Show dated evidence, plan details, controls, remaining risks and two historical citation warnings inside the reader.
-- Add a stacked phone layout, keyboard access, browser regression checks and offline build tests. Catalogue records, verification dates and release metadata are unchanged.
-
-- Added plain-text AI reading guide (`llms.txt`, synced to `docs/llms.txt` by `build.py` and linked from `README.md`, `docs/index.html`, and `docs/sitemap.xml`), a querying section in `README.md`, and read-only query signposts in `AGENTS.md`, `CLAUDE.md`, and `MAINTENANCE.md`. No catalog records, ratings, or verification dates changed.
-- Cleaned stale preview wording in `resource_metadata.json` (`evidence_statement`) and the rendered page banner (`Release 2.5.1 (evidence reviewed 2026-12-04).`), and guarded `evidence_statement` against preview wording in `validate_catalog.py --release`. No catalog records, ratings, verification dates, or `metadata.jsonld` changed.
+- Distinguish the application, the location of inference and the institutional boundary. Show dated evidence, plan details, controls, remaining risks and historical citation warnings inside the reader.
+- Add a stacked phone layout, keyboard access, browser regression checks, offline task search (`task_search.js`, `search_terms.json`), and offline build tests.
+- Added plain-text AI reading guide (`llms.txt`, synced to `docs/llms.txt` by `build.py` and linked from `README.md`, `docs/index.html`, and `docs/sitemap.xml`), a querying section in `README.md`, and read-only query signposts in `AGENTS.md`, `CLAUDE.md`, and `MAINTENANCE.md`.
+- Cleaned stale preview wording in `resource_metadata.json` (`evidence_statement`) and guarded `evidence_statement` against preview wording in `validate_catalog.py --release`.
 
 ## 2.5.1 — 2026-12-18
 
